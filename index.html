@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261207230654">
+<meta name="merope-ver" content="20261207235102">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -595,6 +595,27 @@ span.sc{cursor:default}
 .abstage .bsub{top:16.2%}
 .abstage .bsub b{color:#A9813E}
 .abstage .blist{top:19.6%;left:7.6%;right:7.6%;bottom:6%}
+.abstage .bsub.tabs{top:14.4%}.abstage .blist.tabs{top:21.8%}
+.atabs{display:flex;gap:6px;justify-content:center;margin-bottom:5px}
+.atabs button{font:inherit;font-family:var(--display);font-weight:700;padding:4px 16px;border-radius:999px;border:1px solid #D2A957;background:rgba(255,252,244,.85);color:var(--navy);font-size:max(12px,1.45cqh);cursor:pointer}
+.atabs button[aria-pressed=true]{background:#233D62;color:#FFF6DE;border-color:#233D62}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mhd{font-family:var(--display);font-weight:700;color:#8A6E3C;font-size:max(12px,1.35cqh);margin:6px 4px 0}
+.mcard{display:flex;align-items:center;gap:10px;border:1px solid #E6D9BF;border-radius:14px;background:#FFFCF5;padding:8px 10px;text-align:left;font:inherit;color:inherit;width:100%}
+button.mcard{cursor:pointer}
+.mcard.now{border-color:#C9A365;box-shadow:0 0 0 1.5px #C9A365 inset;background:#FFF7E4}
+.mdisc{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FFFCF5 0 8%,#1B2A44 9% 12%,hsl(var(--h) 38% 38%) 13% 46%,hsl(var(--h) 42% 22%) 47%);box-shadow:0 2px 5px rgba(20,30,50,.25)}
+.mcard.now .mdisc{animation:mspin 5s linear infinite}@keyframes mspin{to{transform:rotate(360deg)}}
+.mcard.lock .mdisc{filter:grayscale(1) opacity(.45)}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mtx b{font-family:var(--display);color:var(--navy);font-size:max(13px,1.5cqh);word-break:keep-all}
+.mtx span{font-size:max(11px,1.25cqh);color:var(--muted);word-break:keep-all}
+.mcard.lock .mtx b{color:#9A9384}
+.mplay{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#233D62;color:#FFF6DE;font-size:13px}
+.mcard .abuy{position:static;flex:none;margin:0}
+.abstage .mlist .mcard{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;min-height:0!important}
+.abstage .mlist .mtx{align-items:flex-start;text-align:left}
+.msoon{flex:none;font-size:max(11px,1.2cqh);color:#A79F8E}
 .albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqh 3%}
 .acard{position:relative;border:1px solid #E6D9BF;border-radius:16px;background:#FFFCF5;padding:0 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;overflow:hidden;font:inherit;color:inherit}
 .acard.big{grid-column:1/-1}
@@ -1160,7 +1181,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
       <button class="menubtn" id="menuBtn" aria-label="메뉴 열기"></button></div>
   </div>
   <div class="menu" id="menu" hidden>
-    <div class="mmus" role="group" aria-label="배경 음악"><button data-mu="all" aria-label="세 곡 차례로" title="세 곡 차례로">♫</button><button data-mu="arch" aria-label="1번 곡" title="아치 아래에서">♪1</button><button data-mu="warm" aria-label="2번 곡" title="따뜻한 이야기">♪2</button><button data-mu="adventure" aria-label="3번 곡" title="이야기의 모험">♪3</button><button data-mu="off" aria-label="음악 끄기" title="끄기">✕</button></div>
+    <div class="mmus" role="group" aria-label="배경 음악"><button data-mu="all" aria-label="모은 곡 차례로" title="모은 곡 차례로">♫</button><button data-mu="arch" aria-label="1번 곡" title="아치 아래에서">♪1</button><button data-mu="warm" aria-label="2번 곡" title="따뜻한 이야기">♪2</button><button data-mu="adventure" aria-label="3번 곡" title="이야기의 모험">♪3</button><button data-mu="off" aria-label="음악 끄기" title="끄기">✕</button></div>
     <button data-v="guests"><span class="mi"><img src="a/u/st_merlin.webp" alt=""></span>손님 도감 <small id="nGuest"></small></button>
     <button data-v="menu"><span class="mi"><img src="a/u/st_coffee.webp" alt=""></span>메뉴 도감</button>
     <button data-v="album"><span class="mi"><img src="a/u/ic_star.webp" alt=""></span>앨범 <small id="nAlbum"></small></button>
@@ -1260,7 +1281,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
       <label><input type="checkbox" id="optD"> 층 쌓기 작업대에서 밀도 바로 보여 주기</label>
       <label><input type="checkbox" id="optM"> 배경 음악</label>
       <label style="display:flex;align-items:center;gap:8px">음악 크기 <input type="range" id="optMV" min="0" max="100" step="5" style="flex:1"></label>
-      <label style="display:flex;align-items:center;gap:8px">곡 <select id="optMT" style="flex:1"><option value="all">세 곡 차례로</option><option value="arch">아치 아래에서</option><option value="warm">따뜻한 이야기</option><option value="adventure">이야기의 모험</option></select></label>
+      <label style="display:flex;align-items:center;gap:8px">곡 <select id="optMT" style="flex:1"><option value="all">모은 곡 차례로</option></select></label>
       <label for="perDay" style="gap:10px">하루에 받을 손님 <select id="perDay"></select></label>
       <div style="display:flex;flex-direction:column;gap:6px">
         <label for="partOpen" style="font-weight:600">부 바로 열기</label>
@@ -1306,9 +1327,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261207230654"></script>
-<script src="quiz.js?v=20261207230654"></script>
-<script src="recipes.js?v=20261207230654"></script>
+<script src="data.js?v=20261207235102"></script>
+<script src="quiz.js?v=20261207235102"></script>
+<script src="recipes.js?v=20261207235102"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2665,8 +2686,11 @@ const ALBUM=[
  ...[25,26,27,28,29,30].map(n=>({id:'h'+n,title:{25:'손톱만큼의 차이',26:'서른 해 늦은 배달',27:'82쪽',28:'오후 세 시의 연구',29:'달이 다 찼다',30:'아빠, 내가 없어도'}[n],who:n,spr:n,cost:25,ok:()=> (S.visits[n]||0)>=2,need:'두 번째 이야기까지 들으면 열 수 있어요'})),
  ...C.filter(c=>c.sci&&!c.companion).map(c=>({id:'s'+c.sci,title:{31:'두 사람의 정원',32:'요정의 불빛',33:'촛불의 과학',34:'스스로 울리는 종',35:'언덕 위의 혜성',36:'비워 둔 칸',37:'숨 쉬는 별',38:'마르지 않는 샘',39:'선반 위의 갈색 병',40:'정원의 새',41:'눈 덮인 숲의 계산'}[c.no],who:c.no,spr:c.no,cost:25,ok:()=>sciDone(c.no),need:'이야기가 끝나면 열 수 있어요'})).flatMap(a=>a.who===31?[a,{id:'s01m',title:'붓으로 남긴 실험',who:42,spr:42,cost:25,ok:()=>sciDone(31),need:'라부아지에 부부의 이야기가 끝나면 열 수 있어요'}]:[a])];
 const bank=()=>Math.max(0,S.stars-(S.spent||0));
-function renderAlbum(){const have=S.album||[],n=have.length;
-  $('albumSum').innerHTML=`모은 별 <b>★ ${bank()}</b> · 열린 일러스트 ${n}/${ALBUM.length}`;
+const atabs=t=>`<div class="atabs" role="group" aria-label="앨범 고르기"><button data-at="il" aria-pressed="${t==='il'}">일러스트</button><button data-at="mu" aria-pressed="${t==='mu'}">음악</button></div>`;
+function albumTabs(){$('albumSum').classList.add('tabs');$('albums').parentElement.classList.add('tabs');
+  $('albumSum').querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',()=>{S.albumTab=b.dataset.at;save();renderAlbum();$('albums').parentElement.scrollTop=0}))}
+function renderAlbum(){if(S.albumTab==='mu')return renderMusic();$('albums').className='albums';const have=S.album||[],n=have.length;
+  $('albumSum').innerHTML=atabs('il')+`모은 별 <b>★ ${bank()}</b> · 열린 일러스트 ${n}/${ALBUM.length}`;albumTabs();
   $('albums').innerHTML=ALBUM.map(a=>{const op=have.includes(a.id),ok=a.ok(),c=byNo(a.who);
     const nm=ok||op?(a.names||(a.who&&c?dn(c):'')):'???';
     if(op)return `<button class="acard open ${a.big?'big':''} ${a.end?'end':''}" data-id="${a.id}"><div class="aimg"><img loading="lazy" src="a/il/${a.id}.webp" onerror="this.onerror=null;this.src='${sprite(a.spr,'h')}';this.classList.add('ph')" alt="${a.title}"></div><span class="at">${a.title}</span><span class="aw">${nm}</span></button>`;
@@ -3184,7 +3208,7 @@ function renderSettings(){
   const groups=[['추출 작업대',Object.keys(D.EXTRACT)],['층 쌓기 작업대',Object.keys(D.LAYER)],['새 작업대 (녹이기·섞기·탄산·색·빛·거르기·굳히기) · 다시 온 손님이 주문해요',Object.keys(D.LAB)]];
   $('menuSet').innerHTML='<legend>오늘 운영할 메뉴</legend>'+groups.map(([g,ks])=>`<div style="font-size:13px;color:var(--muted);margin-top:4px">${g}</div>`+ks.map(k=>`<label><input type="checkbox" data-k="${k}" ${S.enabled[k]?'checked':''}> ${MENUS[k].name} <span style="color:var(--muted);font-size:12.5px">· ${MENUS[k].station==='lab'?LABK[MENUS[k].kind].st:`손님 ${C.filter(c=>c.menu===k).length}명`}</span></label>`).join('')).join('');
   $('menuSet').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{S.enabled[i.dataset.k]=i.checked;save()}));
-  $('optD').checked=S.showD;$('optM').checked=S.bgm!==false;$('optMV').value=S.bgmVol??35;$('optMT').value=S.bgmTrack||'all';
+  $('optD').checked=S.showD;$('optM').checked=S.bgm!==false;$('optMV').value=S.bgmVol??35;musicOpts();
   $('perDay').innerHTML=[3,4,5,6,7,8].map(n=>`<option value="${n}" ${S.perDay===n?'selected':''}>${n}명</option>`).join('');
   {const P=curPart();$('partOpen').innerHTML=PARTS.map(p=>`<option value="${p.n}" ${p.n===P?'selected':''}>${p.n}부 · ${p.t}${p.n<P?' (지나옴)':p.n===P?' (지금)':''}</option>`).join('')}
   $('pick').innerHTML='<option value="">무작위 (기본)</option>'+C.filter(c=>!c.companion).map(c=>`<option value="${c.no}" ${forced===c.no?'selected':''}>${pad(c.no)} ${c.name} · ${MENUS[c.menu].name}${c.hidden?' · 히든':''}</option>`).join('');
@@ -3192,10 +3216,55 @@ function renderSettings(){
 $('optD').addEventListener('change',e=>{S.showD=e.target.checked;save()});
 /* 배경 음악: 처음 화면을 한 번 누른 뒤부터 흘러요(브라우저 자동 재생 규칙) */
 const BGMS=[['arch','아치 아래에서'],['warm','따뜻한 이야기'],['adventure','이야기의 모험']];
+/* 음악 앨범: 처음 세 곡은 열려 있고, 나머지는 별로 열어요. 곡 파일은 a/bgm/<id>.mp3 (파일이 아직 없으면 '곡 준비 중')
+   제목은 임시예요. 곡이 오면 [id, 제목, 한 줄 설명, 색(0~360)]만 고치면 돼요. */
+const BGM_INFO={arch:['처음부터 흐르던 곡',215],warm:['처음부터 흐르던 곡',30],adventure:['처음부터 흐르던 곡',150]};
+const MUSIC=[
+ ['t01','보름달이 뜨는 밤','문이 다른 시대로 열리는 밤',225],['t02','일곱 자매별','같은 구름에서 태어난 별들',250],
+ ['t03','창가의 오후 세 시','햇볕이 가장 따뜻한 시간',40],['t04','문틀의 연필 눈금','해마다 조금씩 자라던 키',20],
+ ['t05','저울 위의 왈츠','무게부터 재 보는 사람들',340],['t06','타오르지 않는 불','플로지스톤이 사라지던 날',10],
+ ['t07','별빛 우체부','서른 해 늦은 편지를 들고',200],['t08','유리 플라스크의 노래','실험실의 조용한 밤',175],
+ ['t09','달의 뒷면','지구에서는 보이지 않는 쪽',260],['t10','비 그친 골목','창가에 모인 네 사람',190],
+ ['t11','오래된 기록장','맨 뒷장에 떠오른 글씨',35],['t12','두 잔의 우유','버릇처럼 데운 아침',45],
+ ['t13','프리즘 너머','빛이 일곱 빛깔로 갈라질 때',290],['t14','원자의 숨바꼭질','보이지 않는 세계로',165],
+ ['t15','하늘이 움직이던 날','땅이 돈다는 생각',210],['t16','첫 번째 원소','더는 쪼갤 수 없는 것',130],
+ ['t17','느린 유영','깊은 바다와 깊은 밤',195],['t18','사라진 별, 메로페','가장 희미한 일곱째 별',270],
+ ['t19','꼬리를 흔드는 고양이','멀린 박사의 낮잠',30],['t20','잊힌 이름들','기록 밖에 남은 사람들',320],
+ ['t21','차오르는 빛','이지러져도 다시',50],['t22','문 닫지 마','나 같은 애가 또 올 거야',0],
+ ['t23','내일의 첫 손님','다음 보름달에는 누가 올까',110]
+].map(([id,title,mood,h])=>({id,title,mood,h,cost:15}));
+const MREADY={};let mChecked=false;
+function musicCheck(){if(mChecked)return;mChecked=true;
+  Promise.all(MUSIC.map(m=>fetch(`a/bgm/${m.id}.mp3`,{method:'HEAD'}).then(r=>{MREADY[m.id]=r.ok}).catch(()=>{MREADY[m.id]=false})))
+    .then(()=>{if(S.albumTab==='mu'&&!$('v-album').hidden)renderMusic()})}
+const musicOwn=()=>(S.music||[]).filter(id=>MUSIC.some(m=>m.id===id));
+const trackName=id=>{const b=BGMS.find(t=>t[0]===id);if(b)return b[1];const m=MUSIC.find(t=>t.id===id);return m?m.title:id};
+function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=S.bgm!==false&&!BGM.paused;
+  $('albumSum').innerHTML=atabs('mu')+`모은 별 <b>★ ${bank()}</b> · 모은 곡 ${BGMS.length+own.length}/${BGMS.length+MUSIC.length}`;albumTabs();
+  const L=$('albums');L.className='mlist';
+  const row=(id,title,mood,h)=>`<button class="mcard ${on&&cur===id?'now':''}" data-mid="${id}" aria-label="${title} ${on&&cur===id?'멈추기':'듣기'}" style="--h:${h}"><span class="mdisc" aria-hidden="true"></span><span class="mtx"><b>${title}</b><span>${mood}</span></span><span class="mplay" aria-hidden="true">${on&&cur===id?'❚❚':'▶'}</span></button>`;
+  L.innerHTML=`<div class="mhd">처음부터 있던 곡</div>`+BGMS.map(([id,t])=>row(id,t,BGM_INFO[id][0],BGM_INFO[id][1])).join('')+
+   `<div class="mhd">별로 여는 곡</div>`+MUSIC.map(m=>{if(own.includes(m.id))return row(m.id,m.title,m.mood,m.h);
+     const ready=MREADY[m.id];
+     return `<div class="mcard lock" style="--h:${m.h}"><span class="mdisc" aria-hidden="true"></span><span class="mtx"><b>${m.title}</b><span>${m.mood}</span></span>`+
+      (ready?`<button class="abuy" data-buy="${m.id}" ${bank()<m.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${m.cost}로 열기</button>`:`<span class="msoon">${ready===undefined?'…':'곡 준비 중'}</span>`)+`</div>`}).join('');
+  L.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const m=MUSIC.find(x=>x.id===b.dataset.buy);if(!m||bank()<m.cost||!MREADY[m.id])return;
+    S.spent=(S.spent||0)+m.cost;S.music=[...(S.music||[]),m.id];stats();save();musicOpts();playTrack(m.id);toast(`새 곡을 열었어요 · ${m.title}`)}));
+  L.querySelectorAll('[data-mid]').forEach(b=>b.addEventListener('click',()=>playTrack(b.dataset.mid)));
+}
+/* 앨범에서 곡을 누르면 바로 그 곡부터 흘러요. 듣고 있던 곡을 다시 누르면 멈춰요. */
+function playTrack(id){const cur=bgmList()[bgmI];
+  if(S.bgm!==false&&!BGM.paused&&cur===id){S.bgm=false}
+  else{S.bgm=true;if(!bgmList().includes(id))S.bgmTrack='all';const i=bgmList().indexOf(id);if(cur!==id||!BGM.src)bgmLoad(i)}
+  save();bgmArmed=true;bgmSync();musicLabel();if($('optMT'))$('optMT').value=S.bgmTrack||'all';if($('optM'))$('optM').checked=S.bgm!==false;
+  if(S.albumTab==='mu'&&!$('v-album').hidden)renderMusic()}
+function musicOpts(){const sel=$('optMT');if(!sel)return;const own=musicOwn();
+  sel.innerHTML=`<option value="all">모은 곡 차례로</option>`+[...BGMS.map(t=>t[0]),...own].map(id=>`<option value="${id}">${trackName(id)}</option>`).join('');sel.value=S.bgmTrack||'all'}
 const BGM=new Audio();BGM.preload='auto';let bgmArmed=false,bgmI=0;
-function bgmList(){const k=S.bgmTrack||'all';return k==='all'?BGMS.map(t=>t[0]):[k]}
+function bgmList(){const k=S.bgmTrack||'all';return k==='all'?[...BGMS.map(t=>t[0]),...musicOwn()]:[k]}
 function bgmLoad(i){const L=bgmList();bgmI=((i%L.length)+L.length)%L.length;BGM.src=`a/bgm/${L[bgmI]}.mp3`;BGM.loop=L.length===1}
 BGM.addEventListener('ended',()=>{bgmLoad(bgmI+1);bgmSync()});
+['play','pause'].forEach(t=>BGM.addEventListener(t,()=>{if(S.albumTab==='mu'&&!$('v-album').hidden)renderMusic()}));
 bgmLoad(0);
 function bgmSync(){const on=S.bgm!==false;try{musicLabel()}catch(e){}$('bgmBtn').classList.toggle('off',!on);$('bgmBtn').setAttribute('aria-pressed',on);
   BGM.volume=Math.max(0,Math.min(1,(S.bgmVol??35)/100));
