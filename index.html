@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261207220607">
+<meta name="merope-ver" content="20261207220851">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1306,9 +1306,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261207220607"></script>
-<script src="quiz.js?v=20261207220607"></script>
-<script src="recipes.js?v=20261207220607"></script>
+<script src="data.js?v=20261207220851"></script>
+<script src="quiz.js?v=20261207220851"></script>
+<script src="recipes.js?v=20261207220851"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2356,6 +2356,7 @@ function meow(el){
   const now=performance.now();if(now-meowAt<280)return;meowAt=now;
   if(el&&!RM){el.classList.remove('meowhop');void el.offsetWidth;el.classList.add('meowhop')}
   const n=MEOW_FILES.length||MEOWS.length;let k=Math.floor(Math.random()*n);if(n>1&&k===meowLast)k=(k+1+Math.floor(Math.random()*(n-1)))%n;meowLast=k;
+  if(!MEOW_FILES.length)return; /* 합성음은 무서워서 꺼 둠: 진짜 녹음 파일이 들어오면 울어요 */
   if(MEOW_FILES.length){const a=new Audio(`a/sfx/${MEOW_FILES[k]}`);a.volume=.7;a.playbackRate=.94+Math.random()*.12;a.play().catch(()=>{});return}
   try{
     MAC=MAC||new (window.AudioContext||window.webkitAudioContext)();if(MAC.state==='suspended')MAC.resume();
