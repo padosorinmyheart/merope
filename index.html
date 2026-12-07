@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261207220851">
+<meta name="merope-ver" content="20261207230654">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1306,9 +1306,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261207220851"></script>
-<script src="quiz.js?v=20261207220851"></script>
-<script src="recipes.js?v=20261207220851"></script>
+<script src="data.js?v=20261207230654"></script>
+<script src="quiz.js?v=20261207230654"></script>
+<script src="recipes.js?v=20261207230654"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2342,36 +2342,16 @@ function renderJournal(){
 }
 
 /* ---------- 멀린 야옹 ----------
-   녹음 파일 없이 브라우저에서 바로 만든 소리예요. 세 가지 울음 중 하나가 무작위로(같은 게 연달아 나오지 않게),
-   매번 음높이·길이도 살짝 달라져요. 진짜 녹음으로 바꾸고 싶으면 a/sfx/meow1.mp3~ 를 넣고 MEOW_FILES에 이름을 적으면 돼요. */
-const MEOW_FILES=[];
-const MEOWS=[
-  /* 미야옹 */ {d:.62,f:[[0,560],[.22,760],[.6,700],[1,500]],v:[[0,330,2300],[.3,820,1500],[.7,640,1100],[1,420,850]]},
-  /* 먀! (짧고 반가운) */ {d:.26,f:[[0,720],[.35,880],[1,780]],v:[[0,320,2400],[.5,760,1650],[1,700,1500]]},
-  /* 냐아아옹 (졸린 듯 길게) */ {d:.95,f:[[0,480],[.25,640],[.6,600],[.85,470],[1,400]],v:[[0,380,2100],[.28,880,1400],[.7,700,1100],[1,380,780]]},
-  /* 므르릉? (갸르릉 섞인 물음) */ {d:.5,f:[[0,430],[.55,470],[1,640]],v:[[0,420,1000],[.6,480,1300],[1,700,1800]],tr:24}
-];
-let MAC=null,meowLast=-1,meowAt=0;
+   진짜 고양이 녹음(a/sfx) 중 하나가 무작위로 나와요. 같은 소리가 연달아 나오지 않게, 매번 음높이도 살짝 달라져요.
+   소리를 더 넣고 싶으면 a/sfx에 파일을 넣고 MEOW_FILES에 이름을 적으면 돼요. */
+const MEOW_FILES=['meow1.mp3','meow2.mp3'];
+const MEOW_A=MEOW_FILES.map(f=>{const a=new Audio(`a/sfx/${f}`);a.preload='auto';return a});
+let meowLast=-1,meowAt=0;
 function meow(el){
   const now=performance.now();if(now-meowAt<280)return;meowAt=now;
   if(el&&!RM){el.classList.remove('meowhop');void el.offsetWidth;el.classList.add('meowhop')}
-  const n=MEOW_FILES.length||MEOWS.length;let k=Math.floor(Math.random()*n);if(n>1&&k===meowLast)k=(k+1+Math.floor(Math.random()*(n-1)))%n;meowLast=k;
-  if(!MEOW_FILES.length)return; /* 합성음은 무서워서 꺼 둠: 진짜 녹음 파일이 들어오면 울어요 */
-  if(MEOW_FILES.length){const a=new Audio(`a/sfx/${MEOW_FILES[k]}`);a.volume=.7;a.playbackRate=.94+Math.random()*.12;a.play().catch(()=>{});return}
-  try{
-    MAC=MAC||new (window.AudioContext||window.webkitAudioContext)();if(MAC.state==='suspended')MAC.resume();
-    const A=MAC,M=MEOWS[k],t0=A.currentTime+.02,sc=.9+Math.random()*.2,d=M.d*(.88+Math.random()*.24),end=t0+d;
-    const o=A.createOscillator();o.type='sawtooth';
-    M.f.forEach(([p,hz],i)=>i?o.frequency.exponentialRampToValueAtTime(hz*sc,t0+p*d):o.frequency.setValueAtTime(hz*sc,t0));
-    const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=M.tr||5.5;lg.gain.value=M.tr?40:9;lfo.connect(lg).connect(o.frequency);
-    const out=A.createGain(),lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;out.connect(lp).connect(A.destination);
-    [[1,1.6],[2,.7]].forEach(([fi,gv])=>{const f=A.createBiquadFilter(),g=A.createGain();f.type='bandpass';f.Q.value=fi===1?5:7;g.gain.value=gv;
-      M.v.forEach(([p,...F],i)=>{const hz=F[fi-1]*(.96+sc*.04),t=t0+p*d;i?f.frequency.linearRampToValueAtTime(hz,t):f.frequency.setValueAtTime(hz,t)});
-      o.connect(f).connect(g).connect(out)});
-    const vol=.55;out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(vol,t0+Math.min(.06,d*.2));
-    out.gain.setValueAtTime(vol*.9,end-d*.35);out.gain.exponentialRampToValueAtTime(.001,end);
-    o.start(t0);lfo.start(t0);o.stop(end+.05);lfo.stop(end+.05);
-  }catch(e){}
+  const n=MEOW_A.length;if(!n)return;let k=Math.floor(Math.random()*n);if(n>1&&k===meowLast)k=(k+1+Math.floor(Math.random()*(n-1)))%n;meowLast=k;
+  const a=MEOW_A[k].cloneNode();a.volume=.8;a.preservesPitch=false;a.playbackRate=.9+Math.random()*.2;a.play().catch(()=>{});
 }
 actor.addEventListener('click',()=>{if(cur&&cur.no===28)meow(actor)});
 
