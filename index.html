@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261208001029">
+<meta name="merope-ver" content="20261208001146">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1073,6 +1073,11 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 .menu .mmus{display:flex;gap:5px;padding:6px 6px 8px;border-bottom:1px solid rgba(201,163,101,.35);margin-bottom:2px}
 .menu .mmus button{flex:1;min-width:0;justify-content:center;text-align:center;padding:7px 0!important;border-radius:999px!important;border:1px solid #D2A957!important;box-shadow:none!important;font-size:14px;background:rgba(255,252,244,.7)}
 .menu .mmus button::before{display:none}
+.menu .mmus{border-bottom:0!important;padding-bottom:3px!important;margin-bottom:0!important}
+.menu .mmus svg{width:15px;height:15px;fill:currentColor;display:block}
+.menu .mmus button[data-mu=play] .ipa,.menu .mmus button[data-mu=play][aria-pressed=true] .ip{display:none}
+.menu .mmus button[data-mu=play][aria-pressed=true] .ipa{display:block}
+.menu .mnow{font-size:12px;color:#7B7468;text-align:center;padding:0 8px 7px;border-bottom:1px solid rgba(201,163,101,.35);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu .mmus button[aria-pressed=true]{background:#233D62!important;color:#FFF6DE!important;border-color:#233D62!important}
 .menu button:hover,.menu button:focus-visible{background:rgba(233,214,168,.35)!important}
 .menu button small{color:#A9813E!important}
@@ -1178,7 +1183,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
       <button class="menubtn" id="menuBtn" aria-label="메뉴 열기"></button></div>
   </div>
   <div class="menu" id="menu" hidden>
-    <div class="mmus" role="group" aria-label="배경 음악"><button data-mu="all" aria-label="모은 곡 차례로" title="모은 곡 차례로">♫</button><button data-mu="arch" aria-label="1번 곡" title="아치 아래에서">♪1</button><button data-mu="warm" aria-label="2번 곡" title="따뜻한 이야기">♪2</button><button data-mu="adventure" aria-label="3번 곡" title="이야기의 모험">♪3</button><button data-mu="off" aria-label="음악 끄기" title="끄기">✕</button></div>
+    <div class="mmus" role="group" aria-label="배경 음악"><button data-mu="prev" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button><button data-mu="play" aria-label="음악 켜기·끄기" title="켜기·끄기"><svg viewBox="0 0 24 24" aria-hidden="true" class="ip"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ipa"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button data-mu="next" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button><button data-mu="album" data-v="album" aria-label="뮤직박스 열기" title="뮤직박스">♫</button></div><div class="mnow" id="mNow"></div>
     <button data-v="guests"><span class="mi"><img src="a/u/st_merlin.webp" alt=""></span>손님 도감 <small id="nGuest"></small></button>
     <button data-v="menu"><span class="mi"><img src="a/u/st_coffee.webp" alt=""></span>메뉴 도감</button>
     <button data-v="album"><span class="mi"><img src="a/u/ic_star.webp" alt=""></span>앨범 <small id="nAlbum"></small></button>
@@ -1255,7 +1260,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   <section class="cover stagev bkv" id="v-album" hidden>
     <div class="stg bstage gstage abstage">
       <h2 class="btitle">앨범</h2>
-      <div class="gtabs abtabs" role="tablist" aria-label="앨범 고르기"><button role="tab" data-at="il" id="at1">일러스트</button><span class="gsep" aria-hidden="true">☾</span><button role="tab" data-at="mu" id="at2">음악</button></div>
+      <div class="gtabs abtabs" role="tablist" aria-label="앨범 고르기"><button role="tab" data-at="il" id="at1">일러스트</button><span class="gsep" aria-hidden="true">☾</span><button role="tab" data-at="mu" id="at2">뮤직박스</button></div>
       <div class="bsub" id="albumSum"></div>
       <div class="blist"><div class="albums" id="albums"></div></div>
     </div>
@@ -1326,9 +1331,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261208001029"></script>
-<script src="quiz.js?v=20261208001029"></script>
-<script src="recipes.js?v=20261208001029"></script>
+<script src="data.js?v=20261208001146"></script>
+<script src="quiz.js?v=20261208001146"></script>
+<script src="recipes.js?v=20261208001146"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3282,10 +3287,15 @@ $('optMV').addEventListener('input',e=>{S.bgmVol=+e.target.value;save();bgmSync(
 $('optMT').addEventListener('change',e=>{S.bgmTrack=e.target.value;save();BGM.pause();bgmLoad(0);bgmArmed=true;bgmSync()});
 /* ≡ 메뉴 맨 위 음표 버튼으로 바로 곡 바꾸기 */
 function musicNow(){return S.bgm===false?'off':(S.bgmTrack||'all')}
-function musicLabel(){const k=musicNow();document.querySelectorAll('.mmus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mu===k))}
-document.querySelectorAll('.mmus button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.mu;
-  if(k==='off')S.bgm=false;else{const ch=S.bgm===false||(S.bgmTrack||'all')!==k;S.bgm=true;if(ch){S.bgmTrack=k;BGM.pause();bgmLoad(0)}}
+function musicLabel(){const on=S.bgm!==false;document.querySelectorAll('.mmus button').forEach(b=>{if(b.dataset.mu==='play')b.setAttribute('aria-pressed',on);else b.removeAttribute('aria-pressed')});
+  const id=bgmList()[bgmI];if($('mNow'))$('mNow').textContent=on?`♪ ${trackName(id)}${S.bgmTrack&&S.bgmTrack!=='all'?' · 한 곡 반복':''}`:'음악 꺼짐'}
+document.querySelectorAll('.mmus button').forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.mu;
+  if(k==='album'){S.albumTab='mu';save();renderAlbum();return}
+  e.stopPropagation();
+  if(k==='play')S.bgm=S.bgm===false;
+  else{const n=k==='next'?1:-1,cur=bgmList()[bgmI];S.bgm=true;S.bgmTrack='all';const L=bgmList();BGM.pause();bgmLoad(Math.max(0,L.indexOf(cur))+n)}
   save();bgmArmed=true;bgmSync();musicLabel();if($('optMT'))$('optMT').value=S.bgmTrack||'all';if($('optM'))$('optM').checked=S.bgm!==false}));
+BGM.addEventListener('loadstart',()=>{try{musicLabel()}catch(e){}});
 musicLabel();
 bgmSync();
 $('partOpen').addEventListener('change',e=>{const v=+e.target.value;S.partOpen=Math.max(v,1);if(curPart()>v){S.partOpen=v;toast(`${curPart()}부까지 이미 지나왔어요. 지나온 부는 그대로 열려 있어요`)}save();renderSettings()});
