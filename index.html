@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261116115559">
+<meta name="merope-ver" content="20261207220607">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -67,6 +67,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .world.nocounter[data-m=elias] .served,.ctr[data-m=elias] .served{opacity:1!important}
 .ctr[data-m=elias] .served{left:14%;bottom:calc(100% + 18px);width:calc(var(--mw,30%)*0.42);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .world.noactor .actor{opacity:0}
+.actor.meowable{pointer-events:auto;cursor:pointer}
+.meowhop{animation:meowhop .42s ease}@keyframes meowhop{30%{translate:0 -6%}60%{translate:0 1%}}
 /* HUD */
 .hud{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) var(--gxr) 0 var(--gx);pointer-events:none}
 .hud>div{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;pointer-events:auto}
@@ -1304,9 +1306,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261116115559"></script>
-<script src="quiz.js?v=20261116115559"></script>
-<script src="recipes.js?v=20261116115559"></script>
+<script src="data.js?v=20261207220607"></script>
+<script src="quiz.js?v=20261207220607"></script>
+<script src="recipes.js?v=20261207220607"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -1812,7 +1814,7 @@ function goHall(){const ea=endReady();if(ea){$('hall').hidden=true;playEnding(ea
   {const P=curPart();if(P>(S.partSeen||1)){S.partSeen=P;save();$('hall').hidden=true;partCard(PARTS[P-1],goHall);return}}
   const st=roomState(),h=$('hall'),rh=roomHTML(st,2048),rb=$('hRoom');h.dataset.sc=st.scenery;rb.innerHTML=rh+hallTokens();
   const hv=$('hView');if(!rsrc(rh).every(u=>RCACHE[u]&&RCACHE[u].ok)){hv.style.transition='none';hv.style.opacity=0;Promise.race([preRoom(rh),new Promise(r=>setTimeout(r,2500))]).then(()=>{hv.style.transition='opacity .35s';hv.style.opacity=1})}else{hv.style.transition='none';hv.style.opacity=1}
-  $('hRoom').querySelectorAll('.htok').forEach(b=>b.addEventListener('click',()=>{if(HV.moved>8)return;hallSay(b)}));
+  $('hRoom').querySelectorAll('.htok').forEach(b=>b.addEventListener('click',()=>{if(HV.moved>8)return;if(+b.dataset.no===28)meow(b.querySelector('.hf'));hallSay(b)}));
   const end=S.today.length>=S.perDay,hid=!end&&hiddenReady();
   const n=S.today.length;$('hSt').textContent=end?'오늘 만날 손님을 모두 배웅했어요':hid?'창밖에 낯선 그림자가 어른거려요':n?`손님 ${n}명을 배웅했어요. 다음 손님을 맞을까요?`:'문을 열었어요. 첫 손님을 맞아 볼까요?';
   $('hGo').querySelector('span').textContent=end?'영업 마감하기':hid?'문 앞에 누가 서 있어요…':S.today.length?'다음 손님 받기':'손님 받기';
@@ -2075,7 +2077,9 @@ function hvZoom(f,px,py,ease){const v=$('hView').getBoundingClientRect(),ox=(px?
   v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const pr=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
     if(P.size===1){HV.moved+=Math.abs(e.clientX-pr[0])+Math.abs(e.clientY-pr[1]);HV.x+=e.clientX-pr[0];HV.y+=e.clientY-pr[1];hvApply();if(Math.abs(e.clientX-pr[0])+Math.abs(e.clientY-pr[1])>2)hide()}
     else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist0){hvZoom(d/dist0,(a[0]+b[0])/2,(a[1]+b[1])/2);hide()}dist0=d}});
-  const up=e=>{P.delete(e.pointerId);if(!P.size)v.classList.remove('drag');dist0=0};
+  const up=e=>{P.delete(e.pointerId);if(!P.size)v.classList.remove('drag');dist0=0;
+    /* 방에 놓인 멀린을 톡 누르면 야옹 (꾸미기 중엔 빼고) */
+    if(e.type==='pointerup'&&!E4.on&&HV.moved<8&&!e.target.closest('.htok')){const cv=e4cv();if(cv&&cv._rects){const it=hit4(cv,e4pt(e));if(it&&it.t==='merlin')meow()}}};
   v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
   v.addEventListener('wheel',e=>{e.preventDefault();hvZoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY);hide()},{passive:false});
   v.addEventListener('dblclick',e=>{hvZoom(HV.z<2?1.6:1/HV.z,e.clientX,e.clientY,1)});
@@ -2248,7 +2252,7 @@ function startCustomer(){
     C.filter(x=>x.companion===c.no).forEach(x=>{if(cur.ep==='ep2'&&!S.met.includes(x.no)){S.met.push(x.no);S.visits[x.no]=1}});
     if(c.hidden&&!S.appeared.includes(c.no))S.appeared.push(c.no);
     stats();
-    actor.alt=`${dn(c)}, ${c.role}`;actor.src=sprite(cur.spr,'n');
+    actor.alt=`${dn(c)}, ${c.role}`;actor.src=sprite(cur.spr,'n');actor.classList.toggle('meowable',c.no===28);
     const go=()=>{actor.classList.remove('away');actor.classList.add('idle');busy=false;
       if(firstHidden){const b=document.createElement('div');b.className='badge';b.textContent='히든 손님 발견!';$('fx').appendChild(b);setTimeout(()=>b.remove(),4300)}
       const e=EP(),lines=cur.ep==='ep1'?[...c.ep1.intro]:cur.ep==='ep2'?[...c.ep2.intro[Math.min(S.pick[c.no]||0,c.ep2.intro.length-1)]]:cur.againL?[...cur.againL]:[[againText(c),'h']];
@@ -2337,9 +2341,42 @@ function renderJournal(){
   $('jGuests').addEventListener('click',()=>{retV='journal';show('guests')});
 }
 
+/* ---------- 멀린 야옹 ----------
+   녹음 파일 없이 브라우저에서 바로 만든 소리예요. 세 가지 울음 중 하나가 무작위로(같은 게 연달아 나오지 않게),
+   매번 음높이·길이도 살짝 달라져요. 진짜 녹음으로 바꾸고 싶으면 a/sfx/meow1.mp3~ 를 넣고 MEOW_FILES에 이름을 적으면 돼요. */
+const MEOW_FILES=[];
+const MEOWS=[
+  /* 미야옹 */ {d:.62,f:[[0,560],[.22,760],[.6,700],[1,500]],v:[[0,330,2300],[.3,820,1500],[.7,640,1100],[1,420,850]]},
+  /* 먀! (짧고 반가운) */ {d:.26,f:[[0,720],[.35,880],[1,780]],v:[[0,320,2400],[.5,760,1650],[1,700,1500]]},
+  /* 냐아아옹 (졸린 듯 길게) */ {d:.95,f:[[0,480],[.25,640],[.6,600],[.85,470],[1,400]],v:[[0,380,2100],[.28,880,1400],[.7,700,1100],[1,380,780]]},
+  /* 므르릉? (갸르릉 섞인 물음) */ {d:.5,f:[[0,430],[.55,470],[1,640]],v:[[0,420,1000],[.6,480,1300],[1,700,1800]],tr:24}
+];
+let MAC=null,meowLast=-1,meowAt=0;
+function meow(el){
+  const now=performance.now();if(now-meowAt<280)return;meowAt=now;
+  if(el&&!RM){el.classList.remove('meowhop');void el.offsetWidth;el.classList.add('meowhop')}
+  const n=MEOW_FILES.length||MEOWS.length;let k=Math.floor(Math.random()*n);if(n>1&&k===meowLast)k=(k+1+Math.floor(Math.random()*(n-1)))%n;meowLast=k;
+  if(MEOW_FILES.length){const a=new Audio(`a/sfx/${MEOW_FILES[k]}`);a.volume=.7;a.playbackRate=.94+Math.random()*.12;a.play().catch(()=>{});return}
+  try{
+    MAC=MAC||new (window.AudioContext||window.webkitAudioContext)();if(MAC.state==='suspended')MAC.resume();
+    const A=MAC,M=MEOWS[k],t0=A.currentTime+.02,sc=.9+Math.random()*.2,d=M.d*(.88+Math.random()*.24),end=t0+d;
+    const o=A.createOscillator();o.type='sawtooth';
+    M.f.forEach(([p,hz],i)=>i?o.frequency.exponentialRampToValueAtTime(hz*sc,t0+p*d):o.frequency.setValueAtTime(hz*sc,t0));
+    const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=M.tr||5.5;lg.gain.value=M.tr?40:9;lfo.connect(lg).connect(o.frequency);
+    const out=A.createGain(),lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;out.connect(lp).connect(A.destination);
+    [[1,1.6],[2,.7]].forEach(([fi,gv])=>{const f=A.createBiquadFilter(),g=A.createGain();f.type='bandpass';f.Q.value=fi===1?5:7;g.gain.value=gv;
+      M.v.forEach(([p,...F],i)=>{const hz=F[fi-1]*(.96+sc*.04),t=t0+p*d;i?f.frequency.linearRampToValueAtTime(hz,t):f.frequency.setValueAtTime(hz,t)});
+      o.connect(f).connect(g).connect(out)});
+    const vol=.55;out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(vol,t0+Math.min(.06,d*.2));
+    out.gain.setValueAtTime(vol*.9,end-d*.35);out.gain.exponentialRampToValueAtTime(.001,end);
+    o.start(t0);lfo.start(t0);o.stop(end+.05);lfo.stop(end+.05);
+  }catch(e){}
+}
+actor.addEventListener('click',()=>{if(cur&&cur.no===28)meow(actor)});
+
 /* ---------- 고양이 ---------- */
 const CLUES=['고양이 방석 옆에 작은 금테 안경이 놓여 있어요. 고양이가 쓰기엔… 딱 맞는 크기예요.','이번엔 고양이 앞발 아래 달 무늬 노트가 펼쳐져 있어요. “햇볕 관측 일지”라고 적혀 있네요.','창틀에 작은 발자국이 찍혀 있어요. 마치 누가 노트에 기록하러 왔다 간 것처럼요.'];
-$('cat').addEventListener('click',()=>{
+$('cat').addEventListener('click',()=>{meow($('cat').querySelector('img'));
   if(S.appeared.includes(28)){toast('멀린 박사가 창가에서 연구 중이에요. 주제는 오후의 햇볕.');return}
   if(!S.catTurns.includes(S.turn)){S.catTurns.push(S.turn);save();toast(CLUES[Math.min(S.catTurns.length,3)-1])}
   else toast('고양이가 꼬리를 살랑 흔들어요. 다른 손님이 왔을 때 다시 살펴볼까요?');
