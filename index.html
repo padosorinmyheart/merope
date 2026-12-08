@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209085046">
+<meta name="merope-ver" content="20261209085329">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -609,7 +609,7 @@ button.trk{cursor:pointer}
 .trtx span{font-size:max(11px,1.25cqh);color:var(--muted);word-break:keep-all}
 .trk.lock .trtx b{color:#9A9384}
 .trplay{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#233D62;color:#FFF6DE;font-size:13px}
-.trk .abuy{position:static;flex:none;margin:0}
+.trk .abuy{position:static;flex:none;margin:0;font-size:max(10.5px,1.15cqh);padding:4px 8px;white-space:nowrap}
 .abstage .trlist .trk{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;min-height:0!important}
 .abstage .trlist .trtx{align-items:flex-start;text-align:left}
 .trsoon{flex:none;font-size:max(11px,1.2cqh);color:#A79F8E}
@@ -1331,9 +1331,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209085046"></script>
-<script src="quiz.js?v=20261209085046"></script>
-<script src="recipes.js?v=20261209085046"></script>
+<script src="data.js?v=20261209085329"></script>
+<script src="quiz.js?v=20261209085329"></script>
+<script src="recipes.js?v=20261209085329"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2930,7 +2930,7 @@ function renderAlbum(){if(S.albumTab==='mu')return renderMusic();$('albums').cla
   $('albums').innerHTML=ALBUM.map(a=>{const op=have.includes(a.id),ok=a.ok(),c=byNo(a.who);
     const nm=ok||op?(a.names||(a.who&&c?dn(c):'')):'???';
     if(op)return `<button class="acard open ${a.big?'big':''} ${a.end?'end':''}" data-id="${a.id}"><div class="aimg"><img loading="lazy" src="a/il/${a.id}.webp" onerror="this.onerror=null;this.src='${sprite(a.spr,'h')}';this.classList.add('ph')" alt="${a.title}"></div><span class="at">${a.title}</span><span class="aw">${nm}</span></button>`;
-    if(ok)return `<div class="acard ready ${a.big?'big':''} ${a.end?'end':''}"><div class="aimg"><img loading="lazy" src="${sprite(a.spr,'n')}" alt=""><span class="spark" aria-hidden="true">✦</span></div><span class="at">${a.title}</span><span class="aw">${nm}</span><button class="abuy" data-id="${a.id}" ${bank()<a.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${a.cost}로 열기</button></div>`;
+    if(ok)return `<div class="acard ready ${a.big?'big':''} ${a.end?'end':''}"><div class="aimg"><img loading="lazy" src="${sprite(a.spr,'n')}" alt=""><span class="spark" aria-hidden="true">✦</span></div><span class="at">${a.title}</span><span class="aw">${nm}</span><button class="abuy" data-id="${a.id}" ${bank()<a.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${a.cost}개로 열기</button></div>`;
     return `<div class="acard lock ${a.big?'big':''} ${a.end?'end':''}"><div class="aimg"><img loading="lazy" src="${sprite(a.spr,'n')}" alt=""><span class="lk" aria-hidden="true">☾</span></div><span class="at">???</span><span class="aw">${a.need}</span><span class="acost"><img src="a/u/ic_star.webp" alt="">${a.cost}</span></div>`}).join('');
   $('albums').querySelectorAll('.abuy').forEach(b=>b.addEventListener('click',()=>{const a=ALBUM.find(x=>x.id===b.dataset.id);if(bank()<a.cost)return;
     S.spent=(S.spent||0)+a.cost;S.album=[...(S.album||[]),a.id];stats();save();renderAlbum();showIllust(a,true)}));
@@ -3480,7 +3480,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
    `<div class="trhd">별로 여는 곡</div>`+MUSIC.map(m=>{if(own.includes(m.id))return row(m.id,m.title,m.mood,m.h);
      const ready=MREADY[m.id];
      return `<div class="trk lock" style="--h:${m.h}"><span class="trdisc" aria-hidden="true"></span><span class="trtx"><b>${m.title}</b><span>${m.mood}</span></span>`+
-      (ready?`<button class="abuy" data-buy="${m.id}" ${bank()<m.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${m.cost}로 열기</button>`:`<span class="trsoon">${ready===undefined?'…':'곡 준비 중'}</span>`)+`</div>`}).join('');
+      (ready?`<button class="abuy" data-buy="${m.id}" ${bank()<m.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${m.cost}개로 열기</button>`:`<span class="trsoon">${ready===undefined?'…':'곡 준비 중'}</span>`)+`</div>`}).join('');
   L.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const m=MUSIC.find(x=>x.id===b.dataset.buy);if(!m||bank()<m.cost||!MREADY[m.id])return;
     S.spent=(S.spent||0)+m.cost;S.music=[...(S.music||[]),m.id];stats();save();musicOpts();playTrack(m.id);toast(`새 곡을 열었어요 · ${m.title}`)}));
   L.querySelectorAll('[data-mid]').forEach(b=>b.addEventListener('click',()=>playTrack(b.dataset.mid)));
