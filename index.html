@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209001124">
+<meta name="merope-ver" content="20261209085046">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1331,9 +1331,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209001124"></script>
-<script src="quiz.js?v=20261209001124"></script>
-<script src="recipes.js?v=20261209001124"></script>
+<script src="data.js?v=20261209085046"></script>
+<script src="quiz.js?v=20261209085046"></script>
+<script src="recipes.js?v=20261209085046"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3465,7 +3465,7 @@ const MUSIC=[
  ['t13','메로페 스윙','손님이 가득한 저녁',30],['t14','해 질 녘 코코아 한 잔','노을빛 잔을 두 손으로',25],
  ['t15','창문 너머 피아노','옆집에서 들려오는 연습곡',170],['t16','온 세상에 기쁨을','겨울 캐럴',0],
  ['t17','썰매 방울과 브러시','눈 내리는 날의 들뜬 박자',350],['t18','느린 썰매 방울','천천히 걸어 돌아오는 눈길',210]
-].map(([id,title,mood,h])=>({id,title,mood,h,cost:15}));
+].map(([id,title,mood,h])=>({id,title,mood,h,cost:50}));
 const MREADY={};let mChecked=false;
 function musicCheck(){if(mChecked)return;mChecked=true;
   Promise.all(MUSIC.map(m=>fetch(`a/bgm/${m.id}.mp3`,{method:'HEAD'}).then(r=>{MREADY[m.id]=r.ok}).catch(()=>{MREADY[m.id]=false})))
