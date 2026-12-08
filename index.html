@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261208002433">
+<meta name="merope-ver" content="20261208092024">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1331,9 +1331,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261208002433"></script>
-<script src="quiz.js?v=20261208002433"></script>
-<script src="recipes.js?v=20261208002433"></script>
+<script src="data.js?v=20261208092024"></script>
+<script src="quiz.js?v=20261208092024"></script>
+<script src="recipes.js?v=20261208092024"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2196,7 +2196,7 @@ function renderQuiz(){if(S.quizDay!==S.day){S.quizDay=S.day;S.quizCount=0;save()
 
 /* ---------- 휴고의 재료 배달 (보너스 퀴즈) ---------- */
 function delivery(){S.deliveryDay=S.day;save();sceneMode(slotMode());actor.classList.remove('idle');actor.classList.add('away');$('served').hidden=true;
-  setTimeout(()=>{cur={...byNo(22),role:'택배 기사 · 재료 배달',ep:'again'};actor.src=sprite(22,'n');actor.classList.remove('away');actor.classList.add('idle');
+  setTimeout(()=>{cur={...byNo(22),role:'택배 기사 · 재료 배달',ep:'again',revealed:(S.met||[]).includes(22)||(S.visits[22]||0)>0};actor.src=sprite(22,'n');actor.classList.remove('away');actor.classList.add('idle');
     run([['사장님! 재료 배달 왔어요.','h'],['근데 오늘은 보너스 상자가 하나 더 있어요. 과학 퀴즈 하나 맞히면 공짜예요!','h']],0,()=>{
       const qi=pickQuiz(),q=window.CAFE_QUIZ[qi];S.quizSeen.push(qi);face('t',false);
       say(q.q,{order:true,then:()=>{$('choices').innerHTML=q.c.map((t,i)=>`<button class="choice" data-i="${i}">${t}</button>`).join('');
