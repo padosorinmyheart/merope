@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209222919">
+<meta name="merope-ver" content="20261209223124">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1429,9 +1429,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209222919"></script>
-<script src="quiz.js?v=20261209222919"></script>
-<script src="recipes.js?v=20261209222919"></script>
+<script src="data.js?v=20261209223124"></script>
+<script src="quiz.js?v=20261209223124"></script>
+<script src="recipes.js?v=20261209223124"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2075,9 +2075,11 @@ document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>
 /* 폰 뒤로가기: 사이트를 떠나지 않고 열린 창 닫기 → 이전 화면으로. 처음 화면에선 두 번 눌러야 나가요 */
 let backArmed=false,backExitT=0;
 const curView=()=>VIEWS.find(x=>!$('v-'+x).hidden)||'cafe';
-function armBack(){if(backArmed)return;backArmed=true;try{history.pushState({mer:1},'')}catch(e){}}
-['pointerdown','keydown'].forEach(t=>addEventListener(t,armBack,{capture:true,passive:true}));
-addEventListener('popstate',()=>{if(!backArmed)return;backArmed=false;
+/* 크롬은 '사용자가 직접 누른 뒤'에 만든 기록만 뒤로가기에 써요. 터치는 손을 뗄 때(click·touchend)가 그 순간이라 거기서 걸어 둬요 */
+const actNow=()=>!navigator.userActivation||navigator.userActivation.isActive;
+function armBack(){if(backArmed)return;try{history.pushState({mer:1},'');backArmed=actNow()}catch(e){}}
+['click','touchend','keydown'].forEach(t=>addEventListener(t,armBack,{capture:true,passive:true}));
+addEventListener('popstate',()=>{backArmed=false;
   const vis=id=>$(id)&&!$(id).hidden;
   if(vis('menu')){$('menu').hidden=true}
   else if(vis('mdet')){$('mdet').hidden=true}
