@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209171546">
+<meta name="merope-ver" content="20261209172201">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -598,16 +598,8 @@ span.sc{cursor:default}
 .abstage .gtabs{top:16.4%!important}.abstage .bsub{top:21.8%!important}.abstage .blist{top:24.6%!important}
 .trlist{display:flex;flex-direction:column;gap:8px}
 .lpwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.jbrow{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:100%;position:relative;isolation:isolate;padding:6px 4px 10px}
-/* 벽과 바닥: 가구가 방 안에 서 있게 */
-.jbrow::before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;border-radius:12px;z-index:-2;
-  background:linear-gradient(180deg,rgba(35,61,98,.10) 0%,rgba(35,61,98,.04) 70%,transparent 70.5%),linear-gradient(180deg,transparent 88%,rgba(150,110,60,.18) 88.4%,rgba(150,110,60,.06) 100%)}
-.jb,.jbsh{isolation:isolate}
-.jb::after,.jbsh::after{content:'';position:absolute;left:2%;right:2%;bottom:-2.2%;height:4.5%;border-radius:50%;z-index:-1;background:radial-gradient(ellipse at center,rgba(50,35,20,.5),rgba(50,35,20,.18) 45%,transparent 72%)}
-.jbsh::after{bottom:-1.8%;height:3.6%}
-/* 톤암: 판이 있고 멈춰 있으면 바깥으로 비켜 있다가, 재생하면 내려와요 */
-.jb>img.jbtone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;transform-origin:74.6% 21.2%;transition:transform 1s cubic-bezier(.4,.1,.3,1);filter:drop-shadow(1px 2px 1.5px rgba(20,15,10,.35))}
-.jb.rest>img.jbtone{transform:rotate(-16deg)}
+.jbrow{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:100%;position:relative}
+.jb>img.jbtone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;filter:drop-shadow(1px 2px 1.5px rgba(20,15,10,.35))}
 /* 음표 */
 .jbnote{position:absolute;z-index:5;pointer-events:none;color:#E7B85A;text-shadow:0 0 4px rgba(255,230,170,.8);font-size:13px;animation:jbnote 3.2s ease-out forwards}
 @keyframes jbnote{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.1) rotate(var(--r))}}
@@ -1426,9 +1418,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209171546"></script>
-<script src="quiz.js?v=20261209171546"></script>
-<script src="recipes.js?v=20261209171546"></script>
+<script src="data.js?v=20261209172201"></script>
+<script src="quiz.js?v=20261209172201"></script>
+<script src="recipes.js?v=20261209172201"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3592,7 +3584,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     const discHTML=x=>rec(x)?`<img class="rec" src="${rec(x)}" alt="">`:`<img src="a/lp/disc2_grooves.webp" alt=""><img class="lbl" src="a/lp/disc2_label.webp" alt="">`;
     const playingSel=on&&curId===t.id,rep=S.bgmTrack===t.id;
     const SLOTS=[[14.8,13.3],[30.4,12.7],[44.9,12],[59.4,11.6],[73.4,12.8]];
-    L.innerHTML=`<div class="jbrow"><div class="jb ${on?'play':''} ${plat&&!on?'rest':''}" id="jb">
+    L.innerHTML=`<div class="jbrow"><div class="jb ${on?'play':''}" id="jb">
       <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
       ${plat?`<div class="jbdisc ${lpDrop?'drop':''}" aria-hidden="true"><div class="rot"><div class="spin">${discHTML(plat)}</div><img class="shine" src="a/lp/disc2_shine.webp" alt=""></div></div>`:''}
       <img class="jbarm" src="a/lp/arm.webp" alt=""><img class="jbtone" src="a/lp/tonearm.webp" alt=""><div class="jbglow" aria-hidden="true"></div>
