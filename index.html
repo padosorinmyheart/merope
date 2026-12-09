@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209185136">
+<meta name="merope-ver" content="20261209185413">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1423,9 +1423,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209185136"></script>
-<script src="quiz.js?v=20261209185136"></script>
-<script src="recipes.js?v=20261209185136"></script>
+<script src="data.js?v=20261209185413"></script>
+<script src="quiz.js?v=20261209185413"></script>
+<script src="recipes.js?v=20261209185413"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3644,7 +3644,9 @@ function musicOpts(){const sel=$('optMT');if(!sel)return;const own=musicOwn();
   sel.innerHTML=`<option value="all">모은 곡 차례로</option>`+[...BGMS.map(t=>t[0]),...own].map(id=>`<option value="${id}">${trackName(id)}</option>`).join('');sel.value=S.bgmTrack||'all'}
 const BGM=new Audio();BGM.preload='auto';let bgmArmed=false,bgmI=0;
 function bgmList(){const k=S.bgmTrack||'all';return k==='all'?[...BGMS.map(t=>t[0]),...musicOwn()]:[k]}
-function bgmLoad(i){const L=bgmList();bgmI=((i%L.length)+L.length)%L.length;BGM.src=`a/bgm/${L[bgmI]}.mp3`;BGM.loop=L.length===1}
+function bgmLoad(i){const L=bgmList();bgmI=((i%L.length)+L.length)%L.length;BGM.src=`a/bgm/${L[bgmI]}.mp3`;BGM.loop=L.length===1;
+  /* 곡이 바뀌면(메뉴에서 넘기거나 다음 곡으로 넘어가도) 뮤직박스도 그 곡을 보고 있게 맞춰요 */
+  const ai=[...BGMS.map(b=>b[0]),...MUSIC.map(m=>m.id)].indexOf(L[bgmI]);if(ai>=0)S.lpI=ai}
 BGM.addEventListener('ended',()=>{bgmLoad(bgmI+1);bgmSync()});
 ['play','pause'].forEach(t=>BGM.addEventListener(t,()=>{if(S.albumTab==='mu'&&!$('v-album').hidden)renderMusic()}));
 bgmLoad(0);
