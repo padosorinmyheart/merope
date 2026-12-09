@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209182757">
+<meta name="merope-ver" content="20261209183356">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -598,8 +598,8 @@ span.sc{cursor:default}
 .abstage .gtabs{top:16.4%!important}.abstage .bsub{top:21.8%!important}.abstage .blist{top:24.6%!important}
 .trlist{display:flex;flex-direction:column;gap:8px}
 .lpwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.jbrow{width:100%;position:relative;border-radius:12px;overflow:hidden;background:#3a2a22 url(a/lp/room.webp) no-repeat center bottom/cover}
-.jbfl{position:absolute;left:0;right:0;bottom:4px;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.jbrow{width:100%;position:relative}
+.jbfl{display:flex;align-items:flex-end;justify-content:center;gap:4px}
 .jb>img.jbtone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;filter:drop-shadow(1px 2px 1.5px rgba(20,15,10,.35))}
 /* 음표 */
 .jbnote{position:absolute;z-index:5;pointer-events:none;color:#E7B85A;text-shadow:0 0 4px rgba(255,230,170,.8);font-size:13px;animation:jbnote 3.2s ease-out forwards}
@@ -1421,9 +1421,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209182757"></script>
-<script src="quiz.js?v=20261209182757"></script>
-<script src="recipes.js?v=20261209182757"></script>
+<script src="data.js?v=20261209183356"></script>
+<script src="quiz.js?v=20261209183356"></script>
+<script src="recipes.js?v=20261209183356"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3612,11 +3612,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});
     sh.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wheelAt<160)return;wheelAt=now;
       if(e.deltaY>0&&idx<all.length-1){idx++;S.lpI=idx;shMv='mvU';draw()}else if(e.deltaY<0&&idx>0){idx--;S.lpI=idx;shMv='mvD';draw()}},{passive:false});
-    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;/* 방 그림(1086×1448)을 상자에 꽉 채우고, 그림 속 바닥 높이에 가구 발을 맞춰요 */
-      const row=L.querySelector('.jbrow'),fl=L.querySelector('.jbfl'),RH=Math.max(420,h),RW=row.clientWidth,sc=Math.max(RW/1086,RH/1448),dw=1086*sc,dh=1448*sc,oy=(RH-dh)*.7;
-      row.style.height=RH+'px';row.style.backgroundSize=dw+'px '+dh+'px';row.style.backgroundPosition=((RW-dw)/2)+'px '+oy+'px';
-      const floorY=Math.min(RH-4,oy+1420*sc);fl.style.bottom=(RH-floorY)+'px';
-      const H=Math.max(340,Math.min(floorY-6,w/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
+    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;const H=Math.max(380,Math.min(h,w/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
       /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
       const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
     jbNotes(on);
