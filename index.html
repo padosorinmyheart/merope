@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209221403">
+<meta name="merope-ver" content="20261209221751">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -642,7 +642,9 @@ span.sc{cursor:default}
 .jb.play .jbdisc .spin{animation:jbspin 3.6s linear infinite}
 @keyframes jbspin{to{transform:rotate(360deg)}}
 .jbbtn{position:absolute;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;z-index:4;transform:translate(-50%,-50%);min-width:30px;min-height:30px}
-.jbbtn.on{box-shadow:inset 0 2px 5px rgba(60,40,10,.55),0 0 0 2.5px #F6C453,0 0 14px 4px rgba(246,196,83,.8);background:rgba(246,196,83,.28);transform:translate(-50%,-50%) scale(.93)}
+/* 눌린 버튼: 그림 속 크림색 버튼 위에 남색 버튼을 덮어 '눌림'을 보여요 */
+.jbbtn .pi{position:absolute;left:50%;top:50%;width:108%;height:108%;transform:translate(-50%,-50%) scale(.94);display:none;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,205,100,.85))}
+.jbbtn.on .pi{display:block}
 .jbbtn:focus-visible{outline:2px solid #F6C453}
 .jbbtn[disabled]{cursor:default}
 .jbcover{position:absolute;left:29.5%;top:56.4%;width:40%;height:15.6%;z-index:2;border:2px solid #C9A365;border-radius:2px;background:#1E2B48;display:grid;place-items:center;overflow:hidden;pointer-events:none}
@@ -1429,9 +1431,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209221403"></script>
-<script src="quiz.js?v=20261209221403"></script>
-<script src="recipes.js?v=20261209221403"></script>
+<script src="data.js?v=20261209221751"></script>
+<script src="quiz.js?v=20261209221751"></script>
+<script src="recipes.js?v=20261209221751"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3615,9 +3617,9 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
       ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin">${discHTML(plat)}</div><img class="shine" src="a/lp/disc2_shine.webp" alt=""></div></div>`:''}
       <img class="jbarm" src="a/lp/arm.webp" alt=""><img class="jbtone" src="a/lp/tonearm.webp" alt=""><div class="jbglow" aria-hidden="true"></div>
-      <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
-      <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"></button>
-      <button class="jbbtn ${rep?'on':''}" data-act="rep" style="left:69.5%;top:46.1%;width:12%;height:5%" aria-label="이 곡만 반복" aria-pressed="${rep}" ${isOpen(t)?'':'disabled'}></button>
+      <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}><img class="pi" src="a/u/mu/play.webp?2" alt=""></button>
+      <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"><img class="pi" src="a/u/mu/stop.webp?2" alt=""></button>
+      <button class="jbbtn ${rep?'on':''}" data-act="rep" style="left:69.5%;top:46.1%;width:12%;height:5%" aria-label="이 곡만 반복" aria-pressed="${rep}" ${isOpen(t)?'':'disabled'}><img class="pi" src="a/u/mu/rep.webp?2" alt=""></button>
       <button class="jbbtn" data-act="prev" style="left:15.9%;top:63.4%;width:9.5%;height:4%" aria-label="이전 앨범" ${idx?'':'disabled'}></button>
       <button class="jbbtn" data-act="next" style="left:83.5%;top:63.4%;width:9.5%;height:4%" aria-label="다음 앨범" ${idx<all.length-1?'':'disabled'}></button>
       ${cov(t)||!isOpen(t)?`<div class="jbcover ${isOpen(t)?'':'lock'} ${cov(t)?'art':''} ${playingSel?'now':''}">${cov(t)?`<img src="${cov(t)}" alt="">`:''}${isOpen(t)?'':'<span class="star">★</span>'}</div>`:''}
