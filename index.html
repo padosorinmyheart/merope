@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209172201">
+<meta name="merope-ver" content="20261209172221">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -604,8 +604,6 @@ span.sc{cursor:default}
 .jbnote{position:absolute;z-index:5;pointer-events:none;color:#E7B85A;text-shadow:0 0 4px rgba(255,230,170,.8);font-size:13px;animation:jbnote 3.2s ease-out forwards}
 @keyframes jbnote{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.1) rotate(var(--r))}}
 /* 판이 진열장에서 날아와 앉기 */
-.jbdisc.drop .rot{animation:jbdrop .7s cubic-bezier(.3,.2,.2,1)}
-@keyframes jbdrop{from{transform:translate(85%,-30%) scaleY(.906) scale(.35);opacity:.2}to{transform:translateY(-50%) scaleY(.906)}}
 /* 진열대 등불 */
 .jbglow{position:absolute;left:22%;width:56%;top:51.5%;height:21%;z-index:3;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,214,140,.55),rgba(255,214,140,.15) 50%,transparent 75%);mix-blend-mode:screen;animation:jbglow 4s ease-in-out infinite alternate}
 @keyframes jbglow{from{opacity:.75}to{opacity:1}}
@@ -1418,9 +1416,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209172201"></script>
-<script src="quiz.js?v=20261209172201"></script>
-<script src="recipes.js?v=20261209172201"></script>
+<script src="data.js?v=20261209172221"></script>
+<script src="quiz.js?v=20261209172221"></script>
+<script src="recipes.js?v=20261209172221"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3561,7 +3559,7 @@ const musicOwn=()=>(S.music||[]).filter(id=>MUSIC.some(m=>m.id===id));
 const trackName=id=>{const b=BGMS.find(t=>t[0]===id);if(b)return b[1];const m=MUSIC.find(t=>t.id===id);return m?m.title:id};
 /* 뮤직박스: LP판이 옆으로 지나가는 모양. 가운데 온 판이 속지에서 빠져나오고, 듣는 중이면 돌아가요. 위 턴테이블은 재생 중일 때 판이 올라가요. */
 const LP_SL=[[.459,.532],[.499,.527],[.486,.531],[.465,.535]];
-let lpDrop=false,jbNoteT=0;
+let jbNoteT=0;
 /* 음악이 흐르는 동안 축음기 위로 음표와 별이 피어올라요 */
 function jbNotes(on){clearInterval(jbNoteT);if(!on||RM)return;
   jbNoteT=setInterval(()=>{const jb=$('jb');if(!jb||$('v-album').hidden){clearInterval(jbNoteT);return}
@@ -3586,7 +3584,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     const SLOTS=[[14.8,13.3],[30.4,12.7],[44.9,12],[59.4,11.6],[73.4,12.8]];
     L.innerHTML=`<div class="jbrow"><div class="jb ${on?'play':''}" id="jb">
       <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
-      ${plat?`<div class="jbdisc ${lpDrop?'drop':''}" aria-hidden="true"><div class="rot"><div class="spin">${discHTML(plat)}</div><img class="shine" src="a/lp/disc2_shine.webp" alt=""></div></div>`:''}
+      ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin">${discHTML(plat)}</div><img class="shine" src="a/lp/disc2_shine.webp" alt=""></div></div>`:''}
       <img class="jbarm" src="a/lp/arm.webp" alt=""><img class="jbtone" src="a/lp/tonearm.webp" alt=""><div class="jbglow" aria-hidden="true"></div>
       <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
       <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"></button>
@@ -3612,7 +3610,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;const H=Math.max(380,Math.min(h,w/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
       /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
       const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
-    lpDrop=false;jbNotes(on);
+    jbNotes(on);
     L.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
     L.querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
       S.spent=(S.spent||0)+t.cost;S.music=[...(S.music||[]),t.id];stats();save();musicOpts();playTrack(t.id);toast(`새 곡을 열었어요 · ${t.title}`)})};
@@ -3620,7 +3618,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     if(k==='prev'||k==='next'){idx=Math.max(0,Math.min(all.length-1,idx+(k==='next'?1:-1)));S.lpI=idx;draw();return}
     if(k==='stop'){if(on){S.bgm=false;save();bgmSync();musicLabel();if($('optM'))$('optM').checked=false}draw();return}
     if(!isOpen(t))return;
-    if(k==='play'){if(on&&curId===t.id)return;lpDrop=!RM;playTrack(t.id);return}
+    if(k==='play'){if(on&&curId===t.id)return;playTrack(t.id);return}
     if(k==='rep'){const was=S.bgmTrack===t.id;
       if(was){S.bgmTrack='all';bgmI=Math.max(0,bgmList().indexOf(t.id));BGM.loop=false;toast('차례로 들어요')}
       else{const pl=on&&curId===t.id;S.bgmTrack=t.id;bgmI=0;if(!pl){S.bgm=true;bgmLoad(0);bgmArmed=true;bgmSync()}else BGM.loop=true;toast(`이 곡만 반복해요 · ${t.title}`)}
