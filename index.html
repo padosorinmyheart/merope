@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209223124">
+<meta name="merope-ver" content="20261209224622">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1429,9 +1429,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209223124"></script>
-<script src="quiz.js?v=20261209223124"></script>
-<script src="recipes.js?v=20261209223124"></script>
+<script src="data.js?v=20261209224622"></script>
+<script src="quiz.js?v=20261209224622"></script>
+<script src="recipes.js?v=20261209224622"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -2072,24 +2072,32 @@ function show(v){const k=VIMG[v];if(k&&typeof UIIMG!=='undefined'){preUI();if(!U
   if(v!=='title')requestAnimationFrame(layout);
   if(v==='cafe'&&!cur&&!busy){if(!S.prologue)prologue();else if(!inClose)goHall()}}
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-/* 폰 뒤로가기: 사이트를 떠나지 않고 열린 창 닫기 → 이전 화면으로. 처음 화면에선 두 번 눌러야 나가요 */
-let backArmed=false,backExitT=0;
+/* 폰 뒤로가기: 창이나 도감이 열릴 때마다 기록을 한 칸 쌓고, 뒤로가기를 누르면 맨 위 것부터 닫아요.
+   X로 닫으면 쌓아 둔 칸도 같이 지워요. 열리는 순간이 '사용자가 누른 직후'라서 크롬·삼성 인터넷 모두 이 기록을 써요 */
+const BK_OV=['menu','mdet','prepov','gview','hEdit'];
+const bkVis=id=>$(id)&&!$(id).hidden;
 const curView=()=>VIEWS.find(x=>!$('v-'+x).hidden)||'cafe';
-/* 크롬은 '사용자가 직접 누른 뒤'에 만든 기록만 뒤로가기에 써요. 터치는 손을 뗄 때(click·touchend)가 그 순간이라 거기서 걸어 둬요 */
-const actNow=()=>!navigator.userActivation||navigator.userActivation.isActive;
-function armBack(){if(backArmed)return;try{history.pushState({mer:1},'');backArmed=actNow()}catch(e){}}
-['click','touchend','keydown'].forEach(t=>addEventListener(t,armBack,{capture:true,passive:true}));
-addEventListener('popstate',()=>{backArmed=false;
-  const vis=id=>$(id)&&!$(id).hidden;
-  if(vis('menu')){$('menu').hidden=true}
-  else if(vis('mdet')){$('mdet').hidden=true}
-  else if(vis('prepov')){$('prepov').hidden=true}
-  else if(vis('gview')){$('gview').hidden=true}
-  else if(vis('hEdit')){e4exit()}
-  else{const v=curView();
-    if(v==='title'){if(Date.now()-backExitT<2000){history.back();return}backExitT=Date.now();toast('한 번 더 누르면 카페를 나가요')}
-    else if(v!=='cafe')show(lastBase)}
-  armBack()});
+const bkDepth=()=>BK_OV.filter(bkVis).length+(['title','cafe'].includes(curView())?0:1);
+let bkPushed=0,bkIgnore=0,bkT=0,backExitT=0,bkGuard=false;
+function bkSync(){clearTimeout(bkT);bkT=setTimeout(()=>{const d=bkDepth();
+  if(!bkGuard){try{history.pushState({mer:'G'},'');bkGuard=true}catch(e){}}
+  if(d>bkPushed){for(;bkPushed<d;bkPushed++)try{history.pushState({mer:'L'},'')}catch(e){}}
+  else if(d<bkPushed){const n=bkPushed-d;bkPushed=d;bkIgnore++;history.go(-n)}},0)}
+const bkObs=new MutationObserver(bkSync);
+[...BK_OV,...VIEWS.map(v=>'v-'+v)].forEach(id=>{if($(id))bkObs.observe($(id),{attributes:true,attributeFilter:['hidden']})});
+['click','touchend','keydown'].forEach(t=>addEventListener(t,()=>{if(!bkGuard)bkSync()},{capture:true,passive:true}));
+addEventListener('popstate',e=>{
+  if(bkIgnore){bkIgnore--;return}
+  const st=e.state&&e.state.mer;
+  if(st==='L'||st==='G'){if(st==='G')bkPushed=0;else bkPushed=Math.max(0,bkPushed-1);
+    const top=BK_OV.slice().reverse().find(bkVis);
+    if(top){if(top==='hEdit')e4exit();else $(top).hidden=true}
+    else if(!['title','cafe'].includes(curView()))show(lastBase);
+    return}
+  /* 맨 처음 칸까지 왔어요: 한 번 더 누르면 나가요 */
+  bkGuard=false;bkPushed=0;
+  if(Date.now()-backExitT<2000){history.back();return}
+  backExitT=Date.now();toast('한 번 더 누르면 카페를 나가요');bkSync()});
 $('menuBtn').addEventListener('click',e=>{e.stopPropagation();$('menu').hidden=!$('menu').hidden});
 document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))$('menu').hidden=true});
 
