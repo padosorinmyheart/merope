@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209101508">
+<meta name="merope-ver" content="20261209101825">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -598,7 +598,7 @@ span.sc{cursor:default}
 .abstage .gtabs{top:16.4%!important}.abstage .bsub{top:21.8%!important}.abstage .blist{top:24.6%!important}
 .trlist{display:flex;flex-direction:column;gap:8px}
 .lpwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.lptt{width:min(46%,190px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(20,30,50,.25));margin-top:-4px}
+.lptt{width:min(62%,250px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(20,30,50,.25));margin-top:-4px}
 .lprail{align-self:stretch;display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 60px) 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lprail::-webkit-scrollbar{display:none}
 .lp{flex:none;width:120px;height:134px;position:relative;isolation:isolate;scroll-snap-align:center;border:0;background:none;padding:0;cursor:pointer;transform:scale(.7);opacity:.6;transition:transform .35s ease,opacity .35s ease}
@@ -620,6 +620,8 @@ span.sc{cursor:default}
 .lpctl button img{width:40px;height:40px}
 .lpctl button.big img{width:56px;height:56px}
 .lpctl button[disabled]{opacity:.35;cursor:default}
+.lpctl .lprep img{width:34px;height:34px;opacity:.4;transition:opacity .2s}
+.lpctl .lprep[aria-pressed=true] img{opacity:1;filter:drop-shadow(0 0 4px rgba(246,196,83,.8))}
 .lpctl .lpbuy{font:inherit;font-family:var(--display);font-weight:700;border:0;border-radius:999px;padding:9px 16px;background:#233D62;color:#FFF6DE;display:inline-flex;align-items:center;gap:5px;line-height:1.2;white-space:nowrap}
 .lpctl .lpbuy img{width:16px;height:16px}
 .lpctl .lpbuy[disabled]{opacity:.5}
@@ -1359,9 +1361,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209101508"></script>
-<script src="quiz.js?v=20261209101508"></script>
-<script src="recipes.js?v=20261209101508"></script>
+<script src="data.js?v=20261209101825"></script>
+<script src="quiz.js?v=20261209101825"></script>
+<script src="recipes.js?v=20261209101825"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3509,7 +3511,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
   const L=$('albums');L.className='lpwrap';
   let idx=Math.max(0,Math.min(all.length-1,S.lpI??Math.max(0,all.findIndex(t=>t.id===cur))));
   const isOpen=t=>t.base||own.includes(t.id);
-  L.innerHTML=`<img class="lptt" id="lptt" src="a/lp/${on?'tt_play':'tt_open'}.webp" alt="${on?'음악이 흐르는 축음기':'멈춰 있는 축음기'}">
+  L.innerHTML=`<img class="lptt" id="lptt" src="a/lp/${!own.length?'tt_closed':on?'tt_play':'tt_open'}.webp" alt="${!own.length?'뚜껑이 닫힌 축음기':on?'음악이 흐르는 축음기':'멈춰 있는 축음기'}">
    <div class="lprail" id="lprail">${all.map((t,i)=>{const sl=i%4,[hx,hy]=LP_SL[sl],lb=LP_LABEL[t.id];
      return `<button class="lp ${isOpen(t)?'':'lock'} ${on&&cur===t.id?'play':''}" data-i="${i}" style="--hx:${hx};--hy:${hy}" aria-label="${t.title}"><span class="lpback" aria-hidden="true"></span><span class="lpdisc" aria-hidden="true"><img src="a/lp/vinyl.webp" alt="" loading="lazy">${lb?`<img class="lbl" src="a/lp/label${String(lb).padStart(2,'0')}.webp" alt="" loading="lazy">`:''}</span><img class="lpsleeve" src="a/lp/sleeve${sl+1}.webp" alt="" loading="lazy"></button>`}).join('')}</div>
    <div class="lpinfo" id="lpinfo" aria-live="polite"></div>
@@ -3522,9 +3524,14 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     if(isOpen(t))mid=`<button class="big" data-play aria-label="${playing?'멈추기':'듣기'}"><img src="a/lp/${playing?'ic_pause':'ic_play'}.webp" alt=""></button>`;
     else if(MREADY[t.id])mid=`<button class="lpbuy" data-buy ${bank()<t.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${t.cost}개로 열기</button>`;
     else mid=`<span class="lpsoon">${MREADY[t.id]===undefined?'…':'곡 준비 중'}</span>`;
-    $('lpctl').innerHTML=`<button data-nav="-1" aria-label="이전 판" ${idx?'':'disabled'}><img src="a/lp/ic_prev.webp" alt=""></button>${mid}<button data-nav="1" aria-label="다음 판" ${idx<all.length-1?'':'disabled'}><img src="a/lp/ic_next.webp" alt=""></button>`;
+    $('lpctl').innerHTML=`<button data-nav="-1" aria-label="이전 판" ${idx?'':'disabled'}><img src="a/lp/ic_prev.webp" alt=""></button>${mid}<button data-nav="1" aria-label="다음 판" ${idx<all.length-1?'':'disabled'}><img src="a/lp/ic_next.webp" alt=""></button>${isOpen(t)?`<button class="lprep" data-rep aria-label="이 곡만 반복" title="이 곡만 반복" aria-pressed="${S.bgmTrack===t.id}"><img src="a/lp/ic_repeat.webp" alt=""></button>`:''}`;
     $('lpctl').querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>go(idx+ +b.dataset.nav,true)));
     $('lpctl').querySelector('[data-play]')?.addEventListener('click',()=>playTrack(t.id));
+    $('lpctl').querySelector('[data-rep]')?.addEventListener('click',()=>{const was=S.bgmTrack===t.id;
+      if(was){S.bgmTrack='all';const L2=bgmList();bgmI=Math.max(0,L2.indexOf(t.id));BGM.loop=false;save();musicLabel();if($('optMT'))$('optMT').value='all';toast('차례로 들어요');renderMusic();return}
+      const playingT=S.bgm!==false&&!BGM.paused&&bgmList()[bgmI]===t.id;S.bgmTrack=t.id;bgmI=0;
+      if(!playingT){S.bgm=true;bgmLoad(0);bgmArmed=true;bgmSync()}else BGM.loop=true;
+      save();musicLabel();if($('optMT'))$('optMT').value=t.id;toast(`이 곡만 반복해요 · ${t.title}`);renderMusic()});
     $('lpctl').querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
       S.spent=(S.spent||0)+t.cost;S.music=[...(S.music||[]),t.id];stats();save();musicOpts();playTrack(t.id);toast(`새 곡을 열었어요 · ${t.title}`)})};
   const go=(i,smooth)=>{idx=Math.max(0,Math.min(all.length-1,i));S.lpI=idx;const e=lps[idx];rail.scrollTo({left:e.offsetLeft-(rail.clientWidth-e.offsetWidth)/2,behavior:smooth&&!RM?'smooth':'auto'});info()};
