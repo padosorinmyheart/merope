@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209184500">
+<meta name="merope-ver" content="20261209184642">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1423,9 +1423,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209184500"></script>
-<script src="quiz.js?v=20261209184500"></script>
-<script src="recipes.js?v=20261209184500"></script>
+<script src="data.js?v=20261209184642"></script>
+<script src="quiz.js?v=20261209184642"></script>
+<script src="recipes.js?v=20261209184642"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3566,7 +3566,7 @@ const musicOwn=()=>(S.music||[]).filter(id=>MUSIC.some(m=>m.id===id));
 const trackName=id=>{const b=BGMS.find(t=>t[0]===id);if(b)return b[1];const m=MUSIC.find(t=>t.id===id);return m?m.title:id};
 /* 뮤직박스: LP판이 옆으로 지나가는 모양. 가운데 온 판이 속지에서 빠져나오고, 듣는 중이면 돌아가요. 위 턴테이블은 재생 중일 때 판이 올라가요. */
 const LP_SL=[[.459,.532],[.499,.527],[.486,.531],[.465,.535]];
-let jbNoteT=0,swT=0;
+let jbNoteT=0;
 /* 음악이 흐르는 동안 축음기 위로 음표와 별이 피어올라요 */
 function jbNotes(on){clearInterval(jbNoteT);if(!on||RM)return;
   jbNoteT=setInterval(()=>{const jb=$('jb');if(!jb||$('v-album').hidden){clearInterval(jbNoteT);return}
@@ -3593,7 +3593,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
       ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin">${discHTML(plat)}</div><img class="shine" src="a/lp/disc2_shine.webp" alt=""></div></div>`:''}
       <img class="jbarm" src="a/lp/arm.webp" alt=""><img class="jbtone" src="a/lp/tonearm.webp" alt=""><div class="jbglow" aria-hidden="true"></div>
-      <button class="jbbtn ${on&&(playingSel||isOpen(t))?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
+      <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
       <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"></button>
       <button class="jbbtn ${rep?'on':''}" data-act="rep" style="left:69.5%;top:46.1%;width:12%;height:5%" aria-label="이 곡만 반복" aria-pressed="${rep}" ${isOpen(t)?'':'disabled'}></button>
       <button class="jbbtn" data-act="prev" style="left:15.9%;top:63.4%;width:9.5%;height:4%" aria-label="이전 앨범" ${idx?'':'disabled'}></button>
@@ -3618,8 +3618,6 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
       const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
     jbNotes(on);
-    /* 음악이 흐르는 중에 연 곡으로 넘기면 그 곡으로 바로 바꿔 틀어요(빠르게 넘길 땐 멈춘 곳에서만) */
-    clearTimeout(swT);if(on&&isOpen(t)&&curId!==t.id)swT=setTimeout(()=>{if(all[idx]===t&&S.bgm!==false&&!BGM.paused)playTrack(t.id)},450);
     L.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
     L.querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
       S.spent=(S.spent||0)+t.cost;S.music=[...(S.music||[]),t.id];stats();save();musicOpts();playTrack(t.id);toast(`새 곡을 열었어요 · ${t.title}`)})};
