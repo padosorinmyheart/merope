@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209101825">
+<meta name="merope-ver" content="20261209105929">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -598,6 +598,33 @@ span.sc{cursor:default}
 .abstage .gtabs{top:16.4%!important}.abstage .bsub{top:21.8%!important}.abstage .blist{top:24.6%!important}
 .trlist{display:flex;flex-direction:column;gap:8px}
 .lpwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.jb{position:relative;width:min(72%,260px);aspect-ratio:630/1517;margin:0 auto}
+.jb>img.jbbg{position:absolute;inset:0;width:100%;height:100%}
+.jb>img.jbarm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.jbdisc{position:absolute;left:calc(48.73% - 26.65%);top:calc(26.76% - 9.9%);width:53.3%;height:19.8%;z-index:2;pointer-events:none}
+.jbdisc .rot{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%) scaleY(.89);transform-origin:50% 50%}
+.jbdisc .spin{position:absolute;inset:0}
+.jbdisc img{position:absolute;inset:0;width:100%;height:100%}
+.jbdisc .lbl{inset:30%;width:40%;height:40%;border-radius:50%}
+.jb.play .jbdisc .spin{animation:jbspin 3.6s linear infinite}
+@keyframes jbspin{to{transform:rotate(360deg)}}
+.jbbtn{position:absolute;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;z-index:4;transform:translate(-50%,-50%);min-width:30px;min-height:30px}
+.jbbtn.on{box-shadow:0 0 0 2px rgba(246,196,83,.9),0 0 12px 3px rgba(246,196,83,.7)}
+.jbbtn:focus-visible{outline:2px solid #F6C453}
+.jbbtn[disabled]{cursor:default}
+.jbcover{position:absolute;left:29.5%;top:56.4%;width:40%;height:15.6%;z-index:2;border:2px solid #C9A365;border-radius:2px;background:#1E2B48;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.jbcover img{width:86%;aspect-ratio:1;border-radius:50%}
+.jbcover.lock{filter:grayscale(.9) brightness(.85)}
+.jbcover .star{position:absolute;top:4px;left:6px;color:#F6E2AE;font-size:12px}
+.jbinfo{position:absolute;left:15.5%;width:69%;top:73.6%;height:12.4%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:0 4px}
+.jbinfo b{font-family:var(--display);color:var(--navy);font-size:12.5px;line-height:1.25;word-break:keep-all}
+.jbinfo span{font-size:10px;line-height:1.3;color:#6E5A3A;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jbinfo .lpbuy{font:inherit;font-family:var(--display);font-weight:700;font-size:11px;border:0;border-radius:999px;padding:3px 10px;background:#233D62;color:#FFF6DE;display:inline-flex;align-items:center;gap:3px;cursor:pointer;margin-top:1px}
+.jbinfo .lpbuy img{width:12px;height:12px}.jbinfo .lpbuy[disabled]{opacity:.5}
+.jbinfo .cnt{font-size:9px;color:#8A6E3C}
+.jbshelf{display:none}
+.jbspine{flex:0 1 9px;max-width:9px;height:calc(74% + var(--v)*20%);border:0;padding:0;border-radius:1px 1px 0 0;background:linear-gradient(90deg,hsl(var(--h) 40% 30%),hsl(var(--h) 45% 45%) 50%,hsl(var(--h) 40% 28%));cursor:pointer;box-shadow:inset 0 2px 0 rgba(246,226,174,.6)}
+.jbspine.sel{outline:2px solid #F6C453;outline-offset:1px}
 .lptt{width:min(62%,250px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(20,30,50,.25));margin-top:-4px}
 .lprail{align-self:stretch;display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - 60px) 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lprail::-webkit-scrollbar{display:none}
@@ -1361,9 +1388,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209101825"></script>
-<script src="quiz.js?v=20261209101825"></script>
-<script src="recipes.js?v=20261209101825"></script>
+<script src="data.js?v=20261209105929"></script>
+<script src="quiz.js?v=20261209105929"></script>
+<script src="recipes.js?v=20261209105929"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3508,37 +3535,40 @@ const LP_LABEL={t01:1,t02:2,t03:3,t04:4,t05:5,t06:6,t07:7,t08:8,t09:9};
 function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=S.bgm!==false&&!BGM.paused;
   albumTabs();$('albumSum').innerHTML=`모은 별 <b>★ ${bank()}</b> · 모은 곡 ${BGMS.length+own.length}/${BGMS.length+MUSIC.length}`;
   const all=[...BGMS.map(([id,t])=>({id,title:t,mood:BGM_INFO[id][0],h:BGM_INFO[id][1],base:1})),...MUSIC];
-  const L=$('albums');L.className='lpwrap';
-  let idx=Math.max(0,Math.min(all.length-1,S.lpI??Math.max(0,all.findIndex(t=>t.id===cur))));
   const isOpen=t=>t.base||own.includes(t.id);
-  L.innerHTML=`<img class="lptt" id="lptt" src="a/lp/${!own.length?'tt_closed':on?'tt_play':'tt_open'}.webp" alt="${!own.length?'뚜껑이 닫힌 축음기':on?'음악이 흐르는 축음기':'멈춰 있는 축음기'}">
-   <div class="lprail" id="lprail">${all.map((t,i)=>{const sl=i%4,[hx,hy]=LP_SL[sl],lb=LP_LABEL[t.id];
-     return `<button class="lp ${isOpen(t)?'':'lock'} ${on&&cur===t.id?'play':''}" data-i="${i}" style="--hx:${hx};--hy:${hy}" aria-label="${t.title}"><span class="lpback" aria-hidden="true"></span><span class="lpdisc" aria-hidden="true"><img src="a/lp/vinyl.webp" alt="" loading="lazy">${lb?`<img class="lbl" src="a/lp/label${String(lb).padStart(2,'0')}.webp" alt="" loading="lazy">`:''}</span><img class="lpsleeve" src="a/lp/sleeve${sl+1}.webp" alt="" loading="lazy"></button>`}).join('')}</div>
-   <div class="lpinfo" id="lpinfo" aria-live="polite"></div>
-   <div class="lpctl" id="lpctl"></div><div class="lpcount" id="lpcount"></div>`;
-  const rail=$('lprail'),lps=[...rail.querySelectorAll('.lp')];
-  const info=()=>{const t=all[idx],playing=S.bgm!==false&&!BGM.paused&&bgmList()[bgmI]===t.id;
-    lps.forEach((e,i)=>e.classList.toggle('cur',i===idx));$('lpcount').textContent=`${idx+1} / ${all.length}`;
-    $('lpinfo').innerHTML=`<b>${t.title}</b><span>${t.mood}</span>`;
-    let mid;
-    if(isOpen(t))mid=`<button class="big" data-play aria-label="${playing?'멈추기':'듣기'}"><img src="a/lp/${playing?'ic_pause':'ic_play'}.webp" alt=""></button>`;
-    else if(MREADY[t.id])mid=`<button class="lpbuy" data-buy ${bank()<t.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${t.cost}개로 열기</button>`;
-    else mid=`<span class="lpsoon">${MREADY[t.id]===undefined?'…':'곡 준비 중'}</span>`;
-    $('lpctl').innerHTML=`<button data-nav="-1" aria-label="이전 판" ${idx?'':'disabled'}><img src="a/lp/ic_prev.webp" alt=""></button>${mid}<button data-nav="1" aria-label="다음 판" ${idx<all.length-1?'':'disabled'}><img src="a/lp/ic_next.webp" alt=""></button>${isOpen(t)?`<button class="lprep" data-rep aria-label="이 곡만 반복" title="이 곡만 반복" aria-pressed="${S.bgmTrack===t.id}"><img src="a/lp/ic_repeat.webp" alt=""></button>`:''}`;
-    $('lpctl').querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>go(idx+ +b.dataset.nav,true)));
-    $('lpctl').querySelector('[data-play]')?.addEventListener('click',()=>playTrack(t.id));
-    $('lpctl').querySelector('[data-rep]')?.addEventListener('click',()=>{const was=S.bgmTrack===t.id;
-      if(was){S.bgmTrack='all';const L2=bgmList();bgmI=Math.max(0,L2.indexOf(t.id));BGM.loop=false;save();musicLabel();if($('optMT'))$('optMT').value='all';toast('차례로 들어요');renderMusic();return}
-      const playingT=S.bgm!==false&&!BGM.paused&&bgmList()[bgmI]===t.id;S.bgmTrack=t.id;bgmI=0;
-      if(!playingT){S.bgm=true;bgmLoad(0);bgmArmed=true;bgmSync()}else BGM.loop=true;
-      save();musicLabel();if($('optMT'))$('optMT').value=t.id;toast(`이 곡만 반복해요 · ${t.title}`);renderMusic()});
-    $('lpctl').querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
+  let idx=Math.max(0,Math.min(all.length-1,S.lpI??Math.max(0,all.findIndex(t=>t.id===cur))));
+  const L=$('albums');L.className='lpwrap';
+  const draw=()=>{const t=all[idx],on=S.bgm!==false&&!BGM.paused,curId=bgmList()[bgmI];
+    /* 판 받침: 음악이 흐르면 흐르는 곡의 판, 아니면 고른 곡(연 곡일 때만), 연 곡이 하나도 없으면 비어 있어요 */
+    const plat=on?all.find(x=>x.id===curId):(isOpen(t)&&own.length?t:null);
+    const lb=x=>LP_LABEL[x.id]?`a/lp/label${String(LP_LABEL[x.id]).padStart(2,'0')}.webp`:'';
+    const playingSel=on&&curId===t.id,rep=S.bgmTrack===t.id;
+    L.innerHTML=`<div class="jb ${on?'play':''}" id="jb">
+      <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
+      ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin"><img src="a/lp/vinyl.webp" alt="">${lb(plat)?`<img class="lbl" src="${lb(plat)}" alt="">`:''}</div></div></div>`:''}
+      <img class="jbarm" src="a/lp/arm.webp" alt="">
+      <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
+      <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"></button>
+      <button class="jbbtn ${rep?'on':''}" data-act="rep" style="left:69.5%;top:46.1%;width:12%;height:5%" aria-label="이 곡만 반복" aria-pressed="${rep}" ${isOpen(t)?'':'disabled'}></button>
+      <button class="jbbtn" data-act="prev" style="left:15.9%;top:63.4%;width:9.5%;height:4%" aria-label="이전 앨범" ${idx?'':'disabled'}></button>
+      <button class="jbbtn" data-act="next" style="left:83.5%;top:63.4%;width:9.5%;height:4%" aria-label="다음 앨범" ${idx<all.length-1?'':'disabled'}></button>
+      ${lb(t)||!isOpen(t)?`<div class="jbcover ${isOpen(t)?'':'lock'}">${lb(t)?`<img src="${lb(t)}" alt="">`:''}${isOpen(t)?'':'<span class="star">★</span>'}</div>`:''}
+      <div class="jbinfo" aria-live="polite"><b>${t.title}</b>${isOpen(t)?`<span>${t.mood}</span>`:''}${isOpen(t)?'':MREADY[t.id]?`<button class="lpbuy" data-buy ${bank()<t.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${t.cost}개로 열기</button>`:`<span>${MREADY[t.id]===undefined?'…':'곡 준비 중'}</span>`}</div>
+    </div>`;
+    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.86;jb.style.width=Math.max(170,Math.min(w,h*630/1517))+'px'};fit();
+    L.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
+    L.querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
       S.spent=(S.spent||0)+t.cost;S.music=[...(S.music||[]),t.id];stats();save();musicOpts();playTrack(t.id);toast(`새 곡을 열었어요 · ${t.title}`)})};
-  const go=(i,smooth)=>{idx=Math.max(0,Math.min(all.length-1,i));S.lpI=idx;const e=lps[idx];rail.scrollTo({left:e.offsetLeft-(rail.clientWidth-e.offsetWidth)/2,behavior:smooth&&!RM?'smooth':'auto'});info()};
-  let tk=0;rail.addEventListener('scroll',()=>{cancelAnimationFrame(tk);tk=requestAnimationFrame(()=>{const c=rail.scrollLeft+rail.clientWidth/2;let best=0,bd=1e9;
-    lps.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==idx){idx=best;S.lpI=idx;info()}})},{passive:true});
-  lps.forEach((e,i)=>e.addEventListener('click',()=>{if(i!==idx)go(i,true);else if(isOpen(all[i]))playTrack(all[i].id)}));
-  requestAnimationFrame(()=>go(idx,false));
+  const act=k=>{const t=all[idx],on=S.bgm!==false&&!BGM.paused,curId=bgmList()[bgmI];
+    if(k==='prev'||k==='next'){idx=Math.max(0,Math.min(all.length-1,idx+(k==='next'?1:-1)));S.lpI=idx;draw();return}
+    if(k==='stop'){if(on){S.bgm=false;save();bgmSync();musicLabel();if($('optM'))$('optM').checked=false}draw();return}
+    if(!isOpen(t))return;
+    if(k==='play'){if(on&&curId===t.id)return;playTrack(t.id);return}
+    if(k==='rep'){const was=S.bgmTrack===t.id;
+      if(was){S.bgmTrack='all';bgmI=Math.max(0,bgmList().indexOf(t.id));BGM.loop=false;toast('차례로 들어요')}
+      else{const pl=on&&curId===t.id;S.bgmTrack=t.id;bgmI=0;if(!pl){S.bgm=true;bgmLoad(0);bgmArmed=true;bgmSync()}else BGM.loop=true;toast(`이 곡만 반복해요 · ${t.title}`)}
+      save();musicLabel();if($('optMT'))$('optMT').value=S.bgmTrack||'all';draw()}};
+  draw();
 }
 /* 앨범에서 곡을 누르면 바로 그 곡부터 흘러요. 듣고 있던 곡을 다시 누르면 멈춰요. */
 function playTrack(id){const cur=bgmList()[bgmI];
