@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209173037">
+<meta name="merope-ver" content="20261209173451">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -1418,9 +1418,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209173037"></script>
-<script src="quiz.js?v=20261209173037"></script>
-<script src="recipes.js?v=20261209173037"></script>
+<script src="data.js?v=20261209173451"></script>
+<script src="quiz.js?v=20261209173451"></script>
+<script src="recipes.js?v=20261209173451"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3609,11 +3609,11 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});
     sh.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wheelAt<160)return;wheelAt=now;
       if(e.deltaY>0&&idx<all.length-1){idx++;S.lpI=idx;shMv='mvU';draw()}else if(e.deltaY<0&&idx>0){idx--;S.lpI=idx;shMv='mvD';draw()}},{passive:false});
-    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;/* 방 그림(941×1672)을 상자에 꽉 채우고, 그림 속 바닥 높이에 가구 발을 맞춰요 */
-      const row=L.querySelector('.jbrow'),fl=L.querySelector('.jbfl'),RH=Math.max(420,h),RW=row.clientWidth,sc=Math.max(RW/941,RH/1672),dw=941*sc,dh=1672*sc,oy=(RH-dh)*.7;
+    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;/* 방 그림(1086×1448)을 상자에 꽉 채우고, 그림 속 바닥 높이에 가구 발을 맞춰요 */
+      const row=L.querySelector('.jbrow'),fl=L.querySelector('.jbfl'),RH=Math.max(420,h),RW=row.clientWidth,sc=Math.max(RW/1086,RH/1448),dw=1086*sc,dh=1448*sc,oy=(RH-dh)*.7;
       row.style.height=RH+'px';row.style.backgroundSize=dw+'px '+dh+'px';row.style.backgroundPosition=((RW-dw)/2)+'px '+oy+'px';
-      const floorY=Math.min(RH-4,oy+1335*sc);fl.style.bottom=(RH-floorY)+'px';
-      const H=Math.max(340,Math.min(floorY*.87,w*.9/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
+      const floorY=Math.min(RH-4,oy+1420*sc);fl.style.bottom=(RH-floorY)+'px';
+      const H=Math.max(340,Math.min(floorY-6,w/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
       /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
       const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
     jbNotes(on);
