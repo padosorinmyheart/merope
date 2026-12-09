@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209105929">
+<meta name="merope-ver" content="20261209110326">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -601,11 +601,12 @@ span.sc{cursor:default}
 .jb{position:relative;width:min(72%,260px);aspect-ratio:630/1517;margin:0 auto}
 .jb>img.jbbg{position:absolute;inset:0;width:100%;height:100%}
 .jb>img.jbarm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.jbdisc{position:absolute;left:calc(48.73% - 26.65%);top:calc(26.76% - 9.9%);width:53.3%;height:19.8%;z-index:2;pointer-events:none}
-.jbdisc .rot{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%) scaleY(.89);transform-origin:50% 50%}
+.jbdisc{position:absolute;left:21.75%;top:16.75%;width:53.97%;height:20.3%;z-index:2;pointer-events:none}
+.jbdisc .rot{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%) scaleY(.906);transform-origin:50% 50%}
 .jbdisc .spin{position:absolute;inset:0}
 .jbdisc img{position:absolute;inset:0;width:100%;height:100%}
-.jbdisc .lbl{inset:30%;width:40%;height:40%;border-radius:50%}
+.jbdisc .lbl{inset:28.8%;width:42.4%;height:42.4%;border-radius:50%}
+.jbdisc .shine{pointer-events:none}
 .jb.play .jbdisc .spin{animation:jbspin 3.6s linear infinite}
 @keyframes jbspin{to{transform:rotate(360deg)}}
 .jbbtn{position:absolute;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;z-index:4;transform:translate(-50%,-50%);min-width:30px;min-height:30px}
@@ -1388,9 +1389,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209105929"></script>
-<script src="quiz.js?v=20261209105929"></script>
-<script src="recipes.js?v=20261209105929"></script>
+<script src="data.js?v=20261209110326"></script>
+<script src="quiz.js?v=20261209110326"></script>
+<script src="recipes.js?v=20261209110326"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3545,7 +3546,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     const playingSel=on&&curId===t.id,rep=S.bgmTrack===t.id;
     L.innerHTML=`<div class="jb ${on?'play':''}" id="jb">
       <img class="jbbg" src="a/lp/console.webp" alt="별 장식이 달린 아치형 축음기 콘솔">
-      ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin"><img src="a/lp/vinyl.webp" alt="">${lb(plat)?`<img class="lbl" src="${lb(plat)}" alt="">`:''}</div></div></div>`:''}
+      ${plat?`<div class="jbdisc" aria-hidden="true"><div class="rot"><div class="spin"><img src="a/lp/disc_grooves.webp" alt=""><img class="lbl" src="${lb(plat)||'a/lp/disc_label0.webp'}" alt=""></div><img class="shine" src="a/lp/disc_shine.webp" alt=""></div></div>`:''}
       <img class="jbarm" src="a/lp/arm.webp" alt="">
       <button class="jbbtn ${playingSel?'on':''}" data-act="play" style="left:30.5%;top:46.1%;width:12%;height:5%" aria-label="${t.title} 듣기" ${isOpen(t)?'':'disabled'}></button>
       <button class="jbbtn ${on?'':'on'}" data-act="stop" style="left:50.2%;top:46.1%;width:12%;height:5%" aria-label="멈추기"></button>
