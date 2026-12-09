@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209110326">
+<meta name="merope-ver" content="20261209110408">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -618,7 +618,7 @@ span.sc{cursor:default}
 .jbcover.lock{filter:grayscale(.9) brightness(.85)}
 .jbcover .star{position:absolute;top:4px;left:6px;color:#F6E2AE;font-size:12px}
 .jbinfo{position:absolute;left:15.5%;width:69%;top:73.6%;height:12.4%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:0 4px}
-.jbinfo b{font-family:var(--display);color:var(--navy);font-size:12.5px;line-height:1.25;word-break:keep-all}
+.jbinfo b{font-family:var(--display);color:var(--navy);font-size:13px;line-height:1.25;white-space:nowrap;max-width:100%;display:block}
 .jbinfo span{font-size:10px;line-height:1.3;color:#6E5A3A;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jbinfo .lpbuy{font:inherit;font-family:var(--display);font-weight:700;font-size:11px;border:0;border-radius:999px;padding:3px 10px;background:#233D62;color:#FFF6DE;display:inline-flex;align-items:center;gap:3px;cursor:pointer;margin-top:1px}
 .jbinfo .lpbuy img{width:12px;height:12px}.jbinfo .lpbuy[disabled]{opacity:.5}
@@ -1389,9 +1389,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209110326"></script>
-<script src="quiz.js?v=20261209110326"></script>
-<script src="recipes.js?v=20261209110326"></script>
+<script src="data.js?v=20261209110408"></script>
+<script src="quiz.js?v=20261209110408"></script>
+<script src="recipes.js?v=20261209110408"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3556,7 +3556,9 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
       ${lb(t)||!isOpen(t)?`<div class="jbcover ${isOpen(t)?'':'lock'}">${lb(t)?`<img src="${lb(t)}" alt="">`:''}${isOpen(t)?'':'<span class="star">★</span>'}</div>`:''}
       <div class="jbinfo" aria-live="polite"><b>${t.title}</b>${isOpen(t)?`<span>${t.mood}</span>`:''}${isOpen(t)?'':MREADY[t.id]?`<button class="lpbuy" data-buy ${bank()<t.cost?'disabled':''}><img src="a/u/ic_star.webp" alt="">${t.cost}개로 열기</button>`:`<span>${MREADY[t.id]===undefined?'…':'곡 준비 중'}</span>`}</div>
     </div>`;
-    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.86;jb.style.width=Math.max(170,Math.min(w,h*630/1517))+'px'};fit();
+    const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.86;jb.style.width=Math.max(170,Math.min(w,h*630/1517))+'px';
+      /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
+      const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
     L.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
     L.querySelector('[data-buy]')?.addEventListener('click',()=>{if(bank()<t.cost||!MREADY[t.id])return;
       S.spent=(S.spent||0)+t.cost;S.music=[...(S.music||[]),t.id];stats();save();musicOpts();playTrack(t.id);toast(`새 곡을 열었어요 · ${t.title}`)})};
