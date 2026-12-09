@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209182721">
+<meta name="merope-ver" content="20261209182757">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -623,7 +623,7 @@ span.sc{cursor:default}
 /* 지금 흐르는 곡: 진열장 칸이 환해지고 판이 돌며 ♪ 표시가 붙어요 */
 .jbslot.now{border-radius:4px;background:radial-gradient(circle,rgba(255,236,180,.75),rgba(255,214,130,.35) 60%,transparent 80%);box-shadow:0 0 0 2.5px #F6C453,0 0 14px 4px rgba(255,205,100,.85)}
 .jbslot.now .d img{animation:jbspin 3.2s linear infinite}
-.jbslot.now::before{content:'♪ 재생 중';position:absolute;right:-4px;top:-7px;z-index:2;font-size:9px;font-weight:700;line-height:1;padding:3px 5px;border-radius:8px;background:#233D62;color:#FFE6A8;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
+.jbslot.now::before{content:'♪';position:absolute;right:-3px;top:-6px;z-index:2;font-size:12px;font-weight:700;line-height:1;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#233D62;color:#FFE6A8;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
 .jbsh{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .jbsh img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .jbsh.mvU .jbslot .d{animation:jbU .22s ease}.jbsh.mvD .jbslot .d{animation:jbD .22s ease}
@@ -1421,9 +1421,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209182721"></script>
-<script src="quiz.js?v=20261209182721"></script>
-<script src="recipes.js?v=20261209182721"></script>
+<script src="data.js?v=20261209182757"></script>
+<script src="quiz.js?v=20261209182757"></script>
+<script src="recipes.js?v=20261209182757"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
