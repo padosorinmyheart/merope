@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3050">
-<meta name="merope-ver" content="20261209111408">
+<meta name="merope-ver" content="20261209151456">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="a/icon/icon-192.png">
 <link rel="apple-touch-icon" href="a/icon/icon-180.png">
@@ -611,6 +611,10 @@ span.sc{cursor:default}
 .jbslot.sel{border-radius:4px;box-shadow:0 0 0 2px rgba(246,196,83,.9),0 0 10px 2px rgba(246,196,83,.6)}
 .jbslot.sel .d{transform:scale(1.06)}
 .jbslot.empty{visibility:hidden}
+.jbsh{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.jbsh img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.jbsh.mvU .jbslot .d{animation:jbU .22s ease}.jbsh.mvD .jbslot .d{animation:jbD .22s ease}
+@keyframes jbU{from{transform:translateY(55%);opacity:.4}}@keyframes jbD{from{transform:translateY(-55%);opacity:.4}}
 .jb>img.jbbg{position:absolute;inset:0;width:100%;height:100%}
 .jb>img.jbarm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .jbdisc{position:absolute;left:21.75%;top:16.75%;width:53.97%;height:20.3%;z-index:2;pointer-events:none}
@@ -1401,9 +1405,9 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
   </section>
 </main>
 
-<script src="data.js?v=20261209111408"></script>
-<script src="quiz.js?v=20261209111408"></script>
-<script src="recipes.js?v=20261209111408"></script>
+<script src="data.js?v=20261209151456"></script>
+<script src="quiz.js?v=20261209151456"></script>
+<script src="recipes.js?v=20261209151456"></script>
 <script>
 (()=>{
 const fitVH=()=>{if(!(window.CSS&&CSS.supports('height','100dvh'))){document.documentElement.style.height=innerHeight+'px';document.body.style.height=innerHeight+'px'}};fitVH();addEventListener('resize',fitVH);
@@ -3551,6 +3555,7 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
   const isOpen=t=>t.base||own.includes(t.id);
   let idx=Math.max(0,Math.min(all.length-1,S.lpI??Math.max(0,all.findIndex(t=>t.id===cur))));
   const L=$('albums');L.className='lpwrap';
+  let dragY=0,dragMoved=false,shMv='',wheelAt=0;
   const draw=()=>{const t=all[idx],on=S.bgm!==false&&!BGM.paused,curId=bgmList()[bgmI];
     /* 판 받침: 음악이 흐르면 흐르는 곡의 판, 아니면 고른 곡(연 곡일 때만), 연 곡이 하나도 없으면 비어 있어요 */
     const plat=on?all.find(x=>x.id===curId):(isOpen(t)&&own.length?t:null);
@@ -3571,7 +3576,17 @@ function renderMusic(){musicCheck();const own=musicOwn(),cur=bgmList()[bgmI],on=
     </div>
     <div class="jbsh" id="jbsh"><img src="a/lp/shelf.webp" alt="모은 LP판을 꽂아 두는 진열장">${SLOTS.map(([top,h],k)=>{const j=idx-2+k,x=all[j];if(!x)return `<span class="jbslot empty" style="top:${top}%;height:${h}%"></span>`;
       return `<button class="jbslot ${isOpen(x)?'':'lock'} ${j===idx?'sel':''}" data-slot="${j}" style="top:${top}%;height:${h}%" aria-label="${x.title}${isOpen(x)?'':' (아직 안 연 곡)'}"><span class="d"><img src="a/lp/disc2_thumb.webp" alt="">${lb(x)?`<img class="lbl" src="${lb(x)}" alt="">`:''}</span></button>`}).join('')}</div></div>`;
-    L.querySelectorAll('[data-slot]').forEach(b=>b.addEventListener('click',()=>{idx=+b.dataset.slot;S.lpI=idx;draw()}));
+    L.querySelectorAll('[data-slot]').forEach(b=>b.addEventListener('click',()=>{if(dragMoved)return;idx=+b.dataset.slot;S.lpI=idx;draw()}));
+    /* 진열장은 위아래로 밀어서(또는 마우스 휠로) 넘겨요 */
+    const sh=$('jbsh');if(shMv){sh.classList.add(shMv);shMv=''}
+    sh.addEventListener('pointerdown',e=>{e.preventDefault();dragY=e.clientY;dragMoved=false;const step=sh.clientHeight*0.12;
+      const mv=ev=>{const dy=ev.clientY-dragY;if(Math.abs(dy)>6)dragMoved=true;
+        if(dy<=-step&&idx<all.length-1){idx++;S.lpI=idx;dragY-=step;shMv='mvU';draw()}
+        else if(dy>=step&&idx>0){idx--;S.lpI=idx;dragY+=step;shMv='mvD';draw()}};
+      const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);setTimeout(()=>dragMoved=false,0)};
+      window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});
+    sh.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-wheelAt<160)return;wheelAt=now;
+      if(e.deltaY>0&&idx<all.length-1){idx++;S.lpI=idx;shMv='mvU';draw()}else if(e.deltaY<0&&idx>0){idx--;S.lpI=idx;shMv='mvD';draw()}},{passive:false});
     const fit=()=>{const jb=$('jb');if(!jb)return;const box=L.parentElement,h=box.clientHeight-8,w=L.clientWidth*0.97;const H=Math.max(380,Math.min(h,w/(630/1517+388/1639)));jb.style.width=H*630/1517+'px';$('jbsh').style.width=H*388/1639+'px';
       /* 곡 제목이 한 줄에 들어가게 글자 크기를 줄여요 */
       const tb=jb.querySelector('.jbinfo b');if(tb){let f=13;tb.style.fontSize=f+'px';while(tb.scrollWidth>tb.clientWidth+1&&f>8){f-=.5;tb.style.fontSize=f+'px'}}};fit();
